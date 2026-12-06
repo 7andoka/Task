@@ -2245,7 +2245,7 @@ export default function OliveStock({ lang, user }: OliveStockProps) {
           <div className="bg-white dark:bg-zinc-900/60 rounded-[28px] border border-zinc-200/60 dark:border-zinc-800/60 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
             <div className="overflow-x-auto max-h-[700px] scrollbar-thin scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-800 scroll-smooth">
               <table className="w-full text-sm text-right border-separate border-spacing-0" dir={isRtl ? 'rtl' : 'ltr'}>
-                <thead className="text-[10px] bg-zinc-50/95 dark:bg-zinc-900/95 border-b-2 border-zinc-200 dark:border-zinc-800 text-zinc-500 font-black sticky top-0 z-30 backdrop-blur-md">
+                <thead className="text-[10px] bg-zinc-50/95 dark:bg-zinc-900/95 border-b-2 border-zinc-200 dark:border-zinc-800 text-zinc-500 font-black sticky top-0 z-30">
                   <tr>
                     <th 
                       scope="col" 
@@ -2442,7 +2442,7 @@ export default function OliveStock({ lang, user }: OliveStockProps) {
                   )}
                 </tbody>
                 {filteredDataset.length > 0 && (
-                  <tfoot className="border-t-2 border-zinc-200 dark:border-zinc-800 font-black bg-zinc-50/90 dark:bg-zinc-900/90 text-zinc-900 dark:text-white sticky bottom-0 z-30 backdrop-blur-md shadow-[0_-2px_10px_rgba(0,0,0,0.02)]">
+                  <tfoot className="border-t-2 border-zinc-200 dark:border-zinc-800 font-black bg-zinc-50/90 dark:bg-zinc-900/90 text-zinc-900 dark:text-white sticky bottom-0 z-30 shadow-[0_-2px_10px_rgba(0,0,0,0.02)]">
                     <tr>
                       <td 
                         className={`px-4 py-4 border-l border-zinc-200 dark:border-zinc-800 transition-all ${pinnedColumns.includes('material_code') ? 'sticky right-0 z-40 bg-zinc-50 dark:bg-zinc-950 border-l border-zinc-200 dark:border-zinc-800/80 shadow-[1px_0_4px_rgba(0,0,0,0.05)]' : ''}`}
@@ -2549,7 +2549,7 @@ export default function OliveStock({ lang, user }: OliveStockProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsComparisonModalOpen(false)}
-              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/70"
             />
 
             {/* Modal Body */}
@@ -2683,7 +2683,7 @@ export default function OliveStock({ lang, user }: OliveStockProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedItemForBreakdown(null)}
-              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/70"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}

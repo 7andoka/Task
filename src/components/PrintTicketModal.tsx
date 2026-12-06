@@ -353,7 +353,7 @@ export const PrintTicketModal: React.FC<PrintTicketModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/95 backdrop-blur-xl p-4 overflow-y-auto print:p-0 print:bg-white print:block">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/95 p-4 overflow-y-auto print:p-0 print:bg-white print:block">
       <style>{`
         @media print {
           * {

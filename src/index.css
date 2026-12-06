@@ -2,7 +2,6 @@
    Palette is drawn from the brand: logo teal + leaf lime, and the deep forest
    green of the product photography. Shape language comes from the logo's leaf:
    containers carry one sharp corner pair and one generous pair; controls stay tight. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;700;900&family=Tajawal:wght@300;400;500;700;900&family=Almarai:wght@300;400;700;800&family=Alexandria:wght@300;400;500;700;900&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -173,9 +172,7 @@
   body {
     background-color: var(--theme-bg);
     color: var(--theme-text-primary);
-    font-feature-settings: "tnum" 1, "lnum" 1;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
   /* Headings use the display face; Arabic is never letter-spaced so joins stay intact */
@@ -199,11 +196,6 @@
     outline-offset: 2px;
   }
 
-  /* Slim, quiet scrollbars */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--theme-text-muted) 45%, transparent) transparent;
-  }
 }
 
 /* Leaf-cut for the arbitrary radii some screens use, so every panel shares one shape language */

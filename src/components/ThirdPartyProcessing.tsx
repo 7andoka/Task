@@ -6087,7 +6087,7 @@ export default function ThirdPartyProcessing({ lang, user }: ThirdPartyProcessin
       )}
 
       {showImportConfirmation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="p-6 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-zinc-800/50 dark:to-zinc-800/30 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-4">
               <div className="p-3 bg-orange-500 text-white rounded-2xl shadow-lg shadow-orange-500/20">
@@ -6168,11 +6168,11 @@ export default function ThirdPartyProcessing({ lang, user }: ThirdPartyProcessin
 
       {/* Background Working Settings Modal */}
       {isBackgroundModalOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 animate-fade-in" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-xl w-full border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div className="p-6 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-white/20 rounded-2xl backdrop-blur-md">
+                <div className="p-2.5 bg-white/20 rounded-2xl">
                   <BatteryCharging size={24} className="text-emerald-100 animate-pulse" />
                 </div>
                 <div>

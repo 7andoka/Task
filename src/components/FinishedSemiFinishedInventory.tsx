@@ -1226,7 +1226,7 @@ export default function FinishedSemiFinishedInventory({ lang, user }: FinishedSe
         <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
         
         <div className="flex items-center gap-3.5 relative z-10">
-          <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl shadow-inner border border-white/30 shrink-0">
+          <div className="p-3 bg-white/20 rounded-2xl shadow-inner border border-white/30 shrink-0">
             <Boxes size={28} className="text-white animate-pulse" />
           </div>
           <div>
@@ -1248,7 +1248,7 @@ export default function FinishedSemiFinishedInventory({ lang, user }: FinishedSe
 
         <div className="flex items-center gap-2.5 relative z-10 w-full md:w-auto flex-wrap justify-end">
           {/* Tab Switcher */}
-          <div className="flex items-center gap-1 bg-white/10 p-1 rounded-2xl backdrop-blur-md border border-white/20">
+          <div className="flex items-center gap-1 bg-white/10 p-1 rounded-2xl border border-white/20">
             <button
               onClick={() => setActiveTab('movements')}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
@@ -1276,7 +1276,7 @@ export default function FinishedSemiFinishedInventory({ lang, user }: FinishedSe
                 setInputUrl(sheetUrl);
                 setShowLinkModal(true);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2.5 bg-white/20 hover:bg-white/30 text-white rounded-2xl font-bold transition-all backdrop-blur-md border border-white/30 shadow-sm cursor-pointer text-xs group"
+              className="flex items-center gap-1.5 px-3.5 py-2.5 bg-white/20 hover:bg-white/30 text-white rounded-2xl font-bold transition-all border border-white/30 shadow-sm cursor-pointer text-xs group"
               title={isRtl ? 'إعداد رابط Google Sheet (للأدمن فقط)' : 'Configure Google Sheet Link (Admin Only)'}
             >
               <Link2 size={15} className="group-hover:rotate-12 transition-transform" />
@@ -1288,7 +1288,7 @@ export default function FinishedSemiFinishedInventory({ lang, user }: FinishedSe
           {/* SAP Stock Reconciliation Button */}
           <button
             onClick={() => setIsSapModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-bold transition-all backdrop-blur-md border border-emerald-400/30 shadow-md cursor-pointer text-xs"
+            className="flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-bold transition-all border border-emerald-400/30 shadow-md cursor-pointer text-xs"
             title={isRtl ? 'مطابقة ومقارنة أرصدة المنتجات مع نظام الساب (SAP)' : 'SAP Stock Reconciliation'}
           >
             <Scale size={15} />
@@ -1299,14 +1299,14 @@ export default function FinishedSemiFinishedInventory({ lang, user }: FinishedSe
           <button
             onClick={() => setRefreshKey(prev => prev + 1)}
             disabled={loading}
-            className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-white/20 hover:bg-white/30 text-white rounded-2xl font-bold transition-all backdrop-blur-md border border-white/30 shadow-sm cursor-pointer disabled:opacity-50 text-xs"
+            className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-white/20 hover:bg-white/30 text-white rounded-2xl font-bold transition-all border border-white/30 shadow-sm cursor-pointer disabled:opacity-50 text-xs"
           >
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
             <span className="hidden sm:inline">{isRtl ? 'تحديث' : 'Refresh'}</span>
           </button>
 
           {/* Export Buttons */}
-          <div className="flex items-center gap-1.5 bg-white/10 p-1 rounded-2xl backdrop-blur-md border border-white/20">
+          <div className="flex items-center gap-1.5 bg-white/10 p-1 rounded-2xl border border-white/20">
             <button
               onClick={exportToExcel}
               className="px-2.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer"
@@ -1545,7 +1545,7 @@ export default function FinishedSemiFinishedInventory({ lang, user }: FinishedSe
             ) : (
               <div className="overflow-x-auto max-h-[65vh] relative">
                 <table className="w-full border-collapse text-xs text-zinc-700 dark:text-zinc-300 text-right">
-                  <thead className="sticky top-0 bg-zinc-100 dark:bg-zinc-800/90 backdrop-blur-md z-20 text-zinc-900 dark:text-white uppercase font-black tracking-wider border-b border-zinc-200 dark:border-zinc-700 shadow-xs">
+                  <thead className="sticky top-0 bg-zinc-100 dark:bg-zinc-800/90 z-20 text-zinc-900 dark:text-white uppercase font-black tracking-wider border-b border-zinc-200 dark:border-zinc-700 shadow-xs">
                     <tr>
                       <th className="py-3 px-3 text-center w-12">#</th>
                       {rawColumns.map((col, idx) => (
@@ -1864,11 +1864,11 @@ export default function FinishedSemiFinishedInventory({ lang, user }: FinishedSe
 
       {/* Row Details Modal */}
       {selectedRow && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in" dir={isRtl ? 'rtl' : 'ltr'}>
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 animate-fade-in" dir={isRtl ? 'rtl' : 'ltr'}>
           <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-2xl w-full border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div className="p-6 bg-gradient-to-r from-teal-700 to-emerald-700 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-white/20 rounded-2xl backdrop-blur-md">
+                <div className="p-2.5 bg-white/20 rounded-2xl">
                   <Boxes size={22} className="text-white animate-pulse" />
                 </div>
                 <div>
@@ -1960,11 +1960,11 @@ export default function FinishedSemiFinishedInventory({ lang, user }: FinishedSe
 
       {/* Google Sheet Link Settings Modal */}
       {showLinkModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in" dir={isRtl ? 'rtl' : 'ltr'}>
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 animate-fade-in" dir={isRtl ? 'rtl' : 'ltr'}>
           <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-xl w-full border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col">
             <div className="p-5 bg-gradient-to-r from-teal-700 to-emerald-700 text-white flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-white/20 rounded-2xl backdrop-blur-md">
+                <div className="p-2.5 bg-white/20 rounded-2xl">
                   <Link2 size={22} className="text-white" />
                 </div>
                 <div>

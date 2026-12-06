@@ -2546,10 +2546,10 @@ export default function SalesOrders({ lang, user }: SalesOrdersProps) {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <div className="px-4 py-2 bg-white/10 backdrop-blur-md rounded-2xl text-xs font-mono font-bold text-white border border-white/20">
+                  <div className="px-4 py-2 bg-white/10 rounded-2xl text-xs font-mono font-bold text-white border border-white/20">
                     {isRtl ? `إجمالي الحركات: ${filteredData.length}` : `Total Rows: ${filteredData.length}`}
                   </div>
-                  <div className="px-4 py-2 bg-white/10 backdrop-blur-md rounded-2xl text-xs font-mono font-bold text-white border border-white/20">
+                  <div className="px-4 py-2 bg-white/10 rounded-2xl text-xs font-mono font-bold text-white border border-white/20">
                     {isRtl ? `إجمالي الوزن: ${stats.totalTons.toFixed(2)} طن` : `Total Tons: ${stats.totalTons.toFixed(2)}t`}
                   </div>
                 </div>
@@ -2695,7 +2695,7 @@ export default function SalesOrders({ lang, user }: SalesOrdersProps) {
       {/* MODAL 1: Google Sheet URL Setup */}
       <AnimatePresence>
         {showUrlModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -2764,7 +2764,7 @@ export default function SalesOrders({ lang, user }: SalesOrdersProps) {
       {/* MODAL 2: Record Details Inspection */}
       <AnimatePresence>
         {selectedRecord && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -2873,7 +2873,7 @@ export default function SalesOrders({ lang, user }: SalesOrdersProps) {
       {/* MODAL 3: Edit Order Form (Admin only) */}
       <AnimatePresence>
         {editingRecord && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}

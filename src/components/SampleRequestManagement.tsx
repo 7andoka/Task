@@ -1710,7 +1710,7 @@ export default function SampleRequestManagement({ lang, user }: SampleRequestMan
       {/* ========================================================= */}
       <AnimatePresence>
         {showCreateModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -1869,7 +1869,7 @@ export default function SampleRequestManagement({ lang, user }: SampleRequestMan
       {/* ========================================================= */}
       <AnimatePresence>
         {showEditSalesModal && selectedRequest && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -1993,7 +1993,7 @@ export default function SampleRequestManagement({ lang, user }: SampleRequestMan
       {/* ========================================================= */}
       <AnimatePresence>
         {showQualityModal && selectedRequest && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -2213,7 +2213,7 @@ export default function SampleRequestManagement({ lang, user }: SampleRequestMan
       {/* ========================================================= */}
       <AnimatePresence>
         {showProcurementModal && selectedRequest && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -2368,7 +2368,7 @@ export default function SampleRequestManagement({ lang, user }: SampleRequestMan
       {/* ========================================================= */}
       <AnimatePresence>
         {showArrivalModal && selectedRequest && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -2485,7 +2485,7 @@ export default function SampleRequestManagement({ lang, user }: SampleRequestMan
       {/* ========================================================= */}
       <AnimatePresence>
         {showDelayLogModal && selectedRequest && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -2591,7 +2591,7 @@ export default function SampleRequestManagement({ lang, user }: SampleRequestMan
       {/* ========================================================= */}
       <AnimatePresence>
         {showDetailsModal && selectedRequest && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -2830,7 +2830,7 @@ export default function SampleRequestManagement({ lang, user }: SampleRequestMan
       {/* ========================================================= */}
       <AnimatePresence>
         {showTargetsModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}

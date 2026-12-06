@@ -1773,7 +1773,7 @@ export default function KPIDashboard({ lang, user, isDark = true, setIsDark }: K
               activeDark 
                 ? 'bg-zinc-900/95 border-zinc-800 text-zinc-200 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)]' 
                 : 'bg-white/98 border-zinc-200 text-zinc-800 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)]'
-            } backdrop-blur-md`}
+            }`}
             style={{ direction: 'rtl' }}
           >
             <div className="flex items-center gap-3">
@@ -2729,7 +2729,7 @@ export default function KPIDashboard({ lang, user, isDark = true, setIsDark }: K
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowEditor(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/60"
             />
 
             {/* container */}
@@ -2983,7 +2983,7 @@ export default function KPIDashboard({ lang, user, isDark = true, setIsDark }: K
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowControlPanel(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+              className="absolute inset-0 bg-black/60"
             />
 
             {/* Modal Content container */}

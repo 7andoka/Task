@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, Suspense, lazy } from 'react';
+import React, { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { db } from './firebase';
 import { collection, onSnapshot, query } from 'firebase/firestore';
 import { COLLECTIONS } from './constants';
@@ -13,34 +13,45 @@ import { Toaster, toast } from 'sonner';
 import { notifyUser } from './services/notificationService';
 import { useTheme } from './contexts/ThemeContext';
 
-// Code-split / Lazy load tab components for fast navigation and smaller initial bundles
-const Dashboard = lazy(() => import('./components/Dashboard'));
-const TaskList = lazy(() => import('./components/TaskList'));
-const UserManagement = lazy(() => import('./components/UserManagement'));
-const Team = lazy(() => import('./components/Team'));
-const Settings = lazy(() => import('./components/Settings'));
-const SupplyTracking = lazy(() => import('./components/SupplyTracking'));
-const ColdStorage = lazy(() => import('./components/ColdStorage'));
-const RawMaterial = lazy(() => import('./components/RawMaterial'));
-const ThirdPartyProcessing = lazy(() => import('./components/ThirdPartyProcessing'));
-const OliveStock = lazy(() => import('./components/OliveStock'));
-const FinishedSemiFinishedInventory = lazy(() => import('./components/FinishedSemiFinishedInventory'));
-const RawMaterialsInventory = lazy(() => import('./components/RawMaterialsInventory'));
-const ScaleReports = lazy(() => import('./components/ScaleReports'));
-const FreshSupply = lazy(() => import('./components/FreshSupply'));
-const PurchaseOrders = lazy(() => import('./components/PurchaseOrders'));
-const SalesOrders = lazy(() => import('./components/SalesOrders'));
-const SampleRequestManagement = lazy(() => import('./components/SampleRequestManagement'));
-const Barrels = lazy(() => import('./components/Barrels'));
-
-function TabLoadingFallback() {
-  return (
-    <div className="w-full min-h-[400px] flex flex-col items-center justify-center p-12">
-      <div className="w-10 h-10 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin mb-3" />
-      <span className="text-xs font-semibold text-zinc-400">جاري تحميل الصفحة...</span>
-    </div>
-  );
-}
+// Screens load on demand so the first paint only ships the shell, not all 18 pages
+const screenLoaders = {
+  Dashboard: () => import('./components/Dashboard'),
+  TaskList: () => import('./components/TaskList'),
+  UserManagement: () => import('./components/UserManagement'),
+  Team: () => import('./components/Team'),
+  Settings: () => import('./components/Settings'),
+  SupplyTracking: () => import('./components/SupplyTracking'),
+  ColdStorage: () => import('./components/ColdStorage'),
+  RawMaterial: () => import('./components/RawMaterial'),
+  ThirdPartyProcessing: () => import('./components/ThirdPartyProcessing'),
+  OliveStock: () => import('./components/OliveStock'),
+  FinishedSemiFinishedInventory: () => import('./components/FinishedSemiFinishedInventory'),
+  RawMaterialsInventory: () => import('./components/RawMaterialsInventory'),
+  ScaleReports: () => import('./components/ScaleReports'),
+  FreshSupply: () => import('./components/FreshSupply'),
+  PurchaseOrders: () => import('./components/PurchaseOrders'),
+  SalesOrders: () => import('./components/SalesOrders'),
+  SampleRequestManagement: () => import('./components/SampleRequestManagement'),
+  Barrels: () => import('./components/Barrels'),
+};
+const Dashboard = lazy(screenLoaders.Dashboard);
+const TaskList = lazy(screenLoaders.TaskList);
+const UserManagement = lazy(screenLoaders.UserManagement);
+const Team = lazy(screenLoaders.Team);
+const Settings = lazy(screenLoaders.Settings);
+const SupplyTracking = lazy(screenLoaders.SupplyTracking);
+const ColdStorage = lazy(screenLoaders.ColdStorage);
+const RawMaterial = lazy(screenLoaders.RawMaterial);
+const ThirdPartyProcessing = lazy(screenLoaders.ThirdPartyProcessing);
+const OliveStock = lazy(screenLoaders.OliveStock);
+const FinishedSemiFinishedInventory = lazy(screenLoaders.FinishedSemiFinishedInventory);
+const RawMaterialsInventory = lazy(screenLoaders.RawMaterialsInventory);
+const ScaleReports = lazy(screenLoaders.ScaleReports);
+const FreshSupply = lazy(screenLoaders.FreshSupply);
+const PurchaseOrders = lazy(screenLoaders.PurchaseOrders);
+const SalesOrders = lazy(screenLoaders.SalesOrders);
+const SampleRequestManagement = lazy(screenLoaders.SampleRequestManagement);
+const Barrels = lazy(screenLoaders.Barrels);
 
 export default function App() {
   const { isDark, setTheme, toggleTheme } = useTheme();
@@ -287,7 +298,7 @@ export default function App() {
       unsubTasks();
       unsubUsers();
     };
-  }, [user?.uid]);
+  }, [user]);
 
   // Ensure activeTab is always permitted for the logged-in user
   useEffect(() => {
@@ -341,6 +352,17 @@ export default function App() {
       subIds.has(t.assigneeId)
     );
   }, [user, allTasks, subordinates]);
+
+  // Keep user state in sync with allUsers
+  useEffect(() => {
+    if (!user || allUsers.length === 0) return;
+    const updatedUser = allUsers.find(u => u.uid === user.uid);
+    if (updatedUser && (updatedUser.displayName !== user.displayName || 
+        JSON.stringify(updatedUser.roles) !== JSON.stringify(user.roles) ||
+        updatedUser.role !== user.role)) {
+      setUser(updatedUser);
+    }
+  }, [allUsers, user]);
 
   // Track task changes for notifications
   useEffect(() => {
@@ -428,11 +450,8 @@ export default function App() {
       if (hasUpdates) {
         const tasksToUpdate = updatedTasks.filter((t, i) => t.status !== allTasks[i].status && t.managerId === user.uid);
         if (tasksToUpdate.length > 0) {
-          const finalTasks = allTasks.map(t => {
-            const updated = tasksToUpdate.find(ut => ut.id === t.id);
-            return updated ? updated : t;
-          });
-          await storageService.saveTasks(finalTasks);
+          // Write only the tasks whose status changed (previously every task was rewritten)
+          await storageService.saveTasks(tasksToUpdate);
         }
       }
     };
@@ -445,6 +464,14 @@ export default function App() {
   }, [allTasks, user, lang]);
 
   // Check if current tab is allowed for user
+  useEffect(() => {
+    if (!user) return;
+    const warm = () => Object.values(screenLoaders).forEach(load => { load().catch(() => {}); });
+    const w = window as any;
+    const id = w.requestIdleCallback ? w.requestIdleCallback(warm, { timeout: 6000 }) : setTimeout(warm, 4000);
+    return () => { w.cancelIdleCallback ? w.cancelIdleCallback(id) : clearTimeout(id); };
+  }, [!!user]);
+
   useEffect(() => {
     if (!user) return;
     
@@ -511,51 +538,45 @@ export default function App() {
       return null;
     }
 
-    return (
-      <Suspense fallback={<TabLoadingFallback />}>
-        {(() => {
-          switch (activeTab) {
-            case 'scaleReports':
-              return <ScaleReports lang={lang} user={user} />;
-            case 'supplyTracking':
-              return <SupplyTracking lang={lang} user={user} allUsers={allUsers} />;
-            case 'barrels':
-              return <Barrels lang={lang} user={user} />;
-            case 'freshSupply':
-              return <FreshSupply lang={lang} user={user} />;
-            case 'purchaseOrders':
-              return <PurchaseOrders lang={lang} user={user} />;
-            case 'salesOrders':
-              return <SalesOrders lang={lang} user={user} />;
-            case 'sampleRequests':
-              return <SampleRequestManagement lang={lang} user={user} />;
-            case 'rawMaterialsInventory':
-              return <RawMaterialsInventory lang={lang} />;
-            case 'coldStorage':
-              return <ColdStorage lang={lang} user={user} />;
-            case 'rawMaterial':
-              return <RawMaterial lang={lang} user={user} />;
-            case 'thirdPartyProcessing':
-              return <ThirdPartyProcessing lang={lang} user={user} />;
-            case 'oliveStock':
-              return <OliveStock lang={lang} user={user} />;
-            case 'finishedSemiFinished':
-            case 'finishedProduct':
-              return <FinishedSemiFinishedInventory lang={lang} user={user} />;
-            case 'tasks':
-              return <TaskList lang={lang} user={user} tasks={tasks} subordinates={subordinates} allUsers={allUsers} />;
-            case 'team':
-              return <Team lang={lang} users={subordinates} tasks={tasks} />;
-            case 'users':
-              return <UserManagement lang={lang} users={allUsers} setUsers={setAllUsers} />;
-            case 'settings':
-              return <Settings lang={lang} user={user} setUser={setUser} />;
-            default:
-              return null;
-          }
-        })()}
-      </Suspense>
-    );
+    switch (activeTab) {
+      case 'scaleReports':
+        return <ScaleReports lang={lang} user={user} />;
+      case 'supplyTracking':
+        return <SupplyTracking lang={lang} user={user} allUsers={allUsers} />;
+      case 'barrels':
+        return <Barrels lang={lang} user={user} />;
+      case 'freshSupply':
+        return <FreshSupply lang={lang} user={user} />;
+      case 'purchaseOrders':
+        return <PurchaseOrders lang={lang} user={user} />;
+      case 'salesOrders':
+        return <SalesOrders lang={lang} user={user} />;
+      case 'sampleRequests':
+        return <SampleRequestManagement lang={lang} user={user} />;
+      case 'rawMaterialsInventory':
+        return <RawMaterialsInventory lang={lang} />;
+      case 'coldStorage':
+        return <ColdStorage lang={lang} user={user} />;
+      case 'rawMaterial':
+        return <RawMaterial lang={lang} user={user} />;
+      case 'thirdPartyProcessing':
+        return <ThirdPartyProcessing lang={lang} user={user} />;
+      case 'oliveStock':
+        return <OliveStock lang={lang} user={user} />;
+      case 'finishedSemiFinished':
+      case 'finishedProduct':
+        return <FinishedSemiFinishedInventory lang={lang} user={user} />;
+      case 'tasks':
+        return <TaskList lang={lang} user={user} tasks={tasks} subordinates={subordinates} allUsers={allUsers} />;
+      case 'team':
+        return <Team lang={lang} users={subordinates} tasks={tasks} />;
+      case 'users':
+        return <UserManagement lang={lang} users={allUsers} setUsers={setAllUsers} />;
+      case 'settings':
+        return <Settings lang={lang} user={user} setUser={setUser} />;
+      default:
+        return null;
+    }
   };
 
   return (
@@ -583,7 +604,15 @@ export default function App() {
         </div>
       )}
       
-      {!isDataLoading && renderContent()}
+      {!isDataLoading && (
+        <Suspense fallback={
+          <div className="flex items-center justify-center p-12" role="status" aria-label="Loading">
+            <div className="animate-spin rounded-full h-10 w-10 border-2 border-emerald-600 border-t-transparent"></div>
+          </div>
+        }>
+          {renderContent()}
+        </Suspense>
+      )}
     </Layout>
   );
 }

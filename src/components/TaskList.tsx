@@ -418,7 +418,7 @@ export default function TaskList({ lang, user, tasks, subordinates, allUsers }: 
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsModalOpen(false)}
-              className="absolute inset-0 bg-zinc-950/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-zinc-950/60"
             />
             <motion.div 
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -537,7 +537,7 @@ export default function TaskList({ lang, user, tasks, subordinates, allUsers }: 
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedTask(null)}
-              className="absolute inset-0 bg-zinc-950/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-zinc-950/60"
             />
             <motion.div 
               initial={{ opacity: 0, scale: 0.9, y: 20 }}

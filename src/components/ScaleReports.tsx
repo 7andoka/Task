@@ -764,13 +764,13 @@ export default function ScaleReports({ lang, user }: ScaleReportsProps) {
       {/* Header Banner - Compact & Modern */}
       <div className="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-800 rounded-2xl p-3.5 sm:p-4 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 relative overflow-hidden">
         <div className="flex items-center gap-3 relative z-10">
-          <div className="p-2 bg-white/20 backdrop-blur-md rounded-xl shadow-inner border border-white/30 shrink-0">
+          <div className="p-2 bg-white/20 rounded-xl shadow-inner border border-white/30 shrink-0">
             <Scale size={22} className="text-white animate-pulse" />
           </div>
           <div>
             <h1 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2">
               <span>{isRtl ? 'تقارير الميزان البسكول' : 'Weighbridge Scale Reports'}</span>
-              <span className="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full backdrop-blur-xs">
+              <span className="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full">
                 {data.length} {isRtl ? 'سجل (مرتب بالأحدث أولاً)' : 'Records (Newest first)'}
               </span>
             </h1>

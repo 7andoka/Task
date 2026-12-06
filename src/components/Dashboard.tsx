@@ -169,7 +169,7 @@ export default function Dashboard({ lang, user, tasks }: DashboardProps) {
                   <button 
                     onClick={fetchAiInsights}
                     disabled={loadingAi}
-                    className="w-full py-3 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-xl font-bold transition-all flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-white/20 hover:bg-white/30 rounded-xl font-bold transition-all flex items-center justify-center gap-2"
                   >
                     {loadingAi ? (
                       <>

@@ -302,7 +302,7 @@ export const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
 
       {/* Popover Dropdown Panel */}
       {isOpen && (
-        <div className="absolute z-50 mt-2 right-0 left-auto w-[330px] sm:w-[380px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-4 text-right animate-in fade-in zoom-in-95 duration-150 backdrop-blur-md">
+        <div className="absolute z-50 mt-2 right-0 left-auto w-[330px] sm:w-[380px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-4 text-right animate-in fade-in zoom-in-95 duration-150">
           {/* Tabs header */}
           <div className="flex items-center p-1 bg-zinc-100 dark:bg-zinc-800/70 rounded-xl mb-4 text-xs font-bold">
             <button

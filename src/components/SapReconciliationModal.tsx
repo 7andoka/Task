@@ -540,7 +540,7 @@ export default function SapReconciliationModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center p-2 sm:p-4 bg-black/70 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-2 sm:p-4 bg-black/70 overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -553,7 +553,7 @@ export default function SapReconciliationModal({
           <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
           
           <div className="flex items-center gap-3.5 z-10">
-            <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-emerald-300">
+            <div className="p-3 bg-white/10 rounded-2xl border border-white/20 text-emerald-300">
               <Scale size={26} />
             </div>
             <div>

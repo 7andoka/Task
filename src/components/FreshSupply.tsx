@@ -935,33 +935,6 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
   // Table container ref for scrolling
   const tableContainerRef = useRef<HTMLDivElement>(null);
 
-  // Pagination state for ultra-fast rendering & smooth scrolling
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState<number | 'ALL'>(50);
-
-  // Filter for pricing status (Priced in App, Pending Pricing)
-  const [pricingStatusFilter, setPricingStatusFilter] = useState<'ALL' | 'APP_PRICED' | 'PENDING_PRICING'>('ALL');
-
-  // Reset page to 1 when filters or sorting change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [
-    searchTerm, 
-    mainCategoryFilter, 
-    analysisFilter, 
-    selectedItems, 
-    selectedSuppliers, 
-    selectedStores, 
-    selectedLocations, 
-    selectedVarieties, 
-    dateFilter, 
-    sortField, 
-    sortOrder,
-    poFilter,
-    sapFilter,
-    pricingStatusFilter
-  ]);
-
   // Selected row for detail modal
   const [selectedRecord, setSelectedRecord] = useState<FreshSupplyRecord | null>(null);
 
@@ -997,6 +970,9 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
       itemsCount: uniqueItems.length
     };
   }, [data, selectedRowIds]);
+
+  // Filter for pricing status (Priced in App, Pending Pricing)
+  const [pricingStatusFilter, setPricingStatusFilter] = useState<'ALL' | 'APP_PRICED' | 'PENDING_PRICING'>('ALL');
 
   // User role checking for permission restriction:
   // Restricted to: مسئول الاعتماد, مسئول التنفيذ, مسئول التسجيل, Admin
@@ -2638,17 +2614,6 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
     pricingStatusFilter,
     canViewPrice
   ]);
-
-  const totalPages = useMemo(() => {
-    if (pageSize === 'ALL') return 1;
-    return Math.max(1, Math.ceil(filteredData.length / pageSize));
-  }, [filteredData.length, pageSize]);
-
-  const paginatedData = useMemo(() => {
-    if (pageSize === 'ALL') return filteredData;
-    const start = (currentPage - 1) * pageSize;
-    return filteredData.slice(start, start + pageSize);
-  }, [filteredData, currentPage, pageSize]);
 
   // Fixed Totals Independent of Filters (like OliveStock)
   const unmodifiedTotals = useMemo(() => {
@@ -4985,24 +4950,23 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
           >
             <table className="w-full text-right border-collapse" dir={isRtl ? 'rtl' : 'ltr'}>
               <thead className="sticky top-0 z-20 shadow-xs">
-                <tr className="bg-zinc-100/95 dark:bg-zinc-800/95 backdrop-blur text-zinc-700 dark:text-zinc-300 text-[11px] font-black border-b border-zinc-200 dark:border-zinc-700 select-none">
+                <tr className="bg-zinc-100/95 dark:bg-zinc-800/95 text-zinc-700 dark:text-zinc-300 text-[11px] font-black border-b border-zinc-200 dark:border-zinc-700 select-none">
                   
                   {visibleColumns.index && (
                     <th className="py-3.5 px-3 w-16 text-center">
                       <div className="flex items-center justify-center gap-1.5">
                         <input
                           type="checkbox"
-                          checked={paginatedData.length > 0 && paginatedData.every(r => selectedRowIds.includes(r.id))}
+                          checked={filteredData.length > 0 && selectedRowIds.length === filteredData.length}
                           onChange={(e) => {
                             if (e.target.checked) {
-                              setSelectedRowIds(prev => Array.from(new Set([...prev, ...paginatedData.map(r => r.id)])));
+                              setSelectedRowIds(filteredData.map(r => r.id));
                             } else {
-                              const pageIds = new Set(paginatedData.map(r => r.id));
-                              setSelectedRowIds(prev => prev.filter(id => !pageIds.has(id)));
+                              setSelectedRowIds([]);
                             }
                           }}
                           className="rounded border-zinc-300 text-purple-600 focus:ring-purple-500 cursor-pointer"
-                          title={isRtl ? 'تحديد كل الصفحة الحالية' : 'Select Current Page'}
+                          title={isRtl ? 'تحديد الكل' : 'Select All'}
                         />
                         <span>#</span>
                       </div>
@@ -5174,8 +5138,8 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
                     </td>
                   </tr>
                 ) : (
-                  paginatedData.map((record, index) => {
-                    const rowNumber = (pageSize === 'ALL' ? 0 : (currentPage - 1) * pageSize) + index + 1;
+                  filteredData.map((record, index) => {
+                    const rowNumber = index + 1;
                     return (
                       <tr 
                         key={record.id}
@@ -5523,7 +5487,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
               {/* Table Footer with Sticky Summary */}
               {filteredData.length > 0 && (
                 <tfoot className="sticky bottom-0 z-20 shadow-md">
-                  <tr className="bg-zinc-100/95 dark:bg-zinc-800/95 backdrop-blur font-black text-zinc-900 dark:text-white border-t-2 border-zinc-300 dark:border-zinc-700">
+                  <tr className="bg-zinc-100/95 dark:bg-zinc-800/95 font-black text-zinc-900 dark:text-white border-t-2 border-zinc-300 dark:border-zinc-700">
                     <td colSpan={visibleColumns.index ? 4 : 3} className="py-3.5 px-4 text-xs font-black">
                       {isRtl ? `إجمالي السجلات المعروضة (${filteredData.length} حركة):` : `Total Displayed (${filteredData.length} movements):`}
                     </td>
@@ -5543,98 +5507,38 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
             </table>
           </div>
 
-          {/* Responsive Pagination & Fast Navigation Bar */}
-          <div className="p-3.5 bg-zinc-50/95 dark:bg-zinc-850 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
-            {/* Record range & Total summary */}
-            <div className="flex items-center gap-2.5 text-zinc-600 dark:text-zinc-400 font-medium">
+          {/* Continuous Scroll Info & Utility Bar */}
+          <div className="p-3.5 bg-zinc-50/90 dark:bg-zinc-850 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 font-medium">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>
-                {pageSize === 'ALL'
-                  ? (isRtl ? `عرض كل الحركات (${filteredData.length} سجل)` : `Showing all ${filteredData.length} records`)
-                  : (isRtl 
-                      ? `عرض ${(currentPage - 1) * pageSize + 1} إلى ${Math.min(currentPage * pageSize, filteredData.length)} من إجمالي ${filteredData.length} حركة توريد`
-                      : `Showing ${(currentPage - 1) * pageSize + 1} - ${Math.min(currentPage * pageSize, filteredData.length)} of ${filteredData.length}`
-                    )
+                {isRtl 
+                  ? `عرض جميع السجلات (${filteredData.length} حركة توريد) في صفحة واحدة ممتدة — استخدم التمرير للأسفل`
+                  : `Showing all ${filteredData.length} movements in a single scrollable view — scroll down to explore`
                 }
               </span>
-              {selectedRowIds.length > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 font-bold text-[11px]">
-                  {isRtl ? `محدد: ${selectedRowIds.length}` : `Selected: ${selectedRowIds.length}`}
-                </span>
-              )}
             </div>
 
-            {/* Pagination Controls */}
-            <div className="flex items-center gap-2 flex-wrap">
-              {/* Page size selector */}
-              <div className="flex items-center gap-1.5 text-xs text-zinc-500">
-                <span className="text-[11px] font-bold">{isRtl ? 'لكل صفحة:' : 'Per page:'}</span>
-                <select
-                  value={pageSize}
-                  onChange={(e) => {
-                    const val = e.target.value === 'ALL' ? 'ALL' : Number(e.target.value);
-                    setPageSize(val);
-                    setCurrentPage(1);
-                  }}
-                  className="px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-bold text-xs focus:outline-none"
-                >
-                  <option value={50}>50 (سريع ⚡)</option>
-                  <option value={100}>100</option>
-                  <option value={200}>200</option>
-                  <option value="ALL">عرض الكل (All)</option>
-                </select>
-              </div>
-
-              {pageSize !== 'ALL' && totalPages > 1 && (
-                <div className="flex items-center gap-1">
-                  <button
-                    onClick={() => setCurrentPage(1)}
-                    disabled={currentPage === 1}
-                    className="px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-xs"
-                    title={isRtl ? 'الصفحة الأولى' : 'First page'}
-                  >
-                    «
-                  </button>
-                  <button
-                    onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                    disabled={currentPage === 1}
-                    className="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-xs"
-                    title={isRtl ? 'الصفحة السابقة' : 'Previous page'}
-                  >
-                    ‹
-                  </button>
-                  <span className="px-3 py-1 text-xs font-bold font-mono text-zinc-800 dark:text-zinc-200">
-                    {currentPage} / {totalPages}
-                  </span>
-                  <button
-                    onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                    disabled={currentPage === totalPages}
-                    className="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-xs"
-                    title={isRtl ? 'الصفحة التالية' : 'Next page'}
-                  >
-                    ›
-                  </button>
-                  <button
-                    onClick={() => setCurrentPage(totalPages)}
-                    disabled={currentPage === totalPages}
-                    className="px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-xs"
-                    title={isRtl ? 'الصفحة الأخيرة' : 'Last page'}
-                  >
-                    »
-                  </button>
-                </div>
-              )}
-
-              {/* Scroll buttons */}
+            <div className="flex items-center gap-2">
               <button
                 onClick={scrollToTop}
                 className="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold text-[11px] flex items-center gap-1 transition-all cursor-pointer shadow-xs"
                 title={isRtl ? 'الانتقال لأعلى الجدول' : 'Scroll to top'}
               >
                 <ChevronUp className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>{isRtl ? 'أعلى' : 'Top'}</span>
+                <span>{isRtl ? 'أعلى الجدول' : 'Top'}</span>
+              </button>
+
+              <button
+                onClick={scrollToBottom}
+                className="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold text-[11px] flex items-center gap-1 transition-all cursor-pointer shadow-xs"
+                title={isRtl ? 'الانتقال لأسفل الجدول' : 'Scroll to bottom'}
+              >
+                <ChevronDown className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>{isRtl ? 'أسفل الجدول' : 'Bottom'}</span>
               </button>
             </div>
+
           </div>
 
           </div>
@@ -5671,7 +5575,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
 
       {/* 6. Interactive KPI Breakdown Modal (نافذة تفاعلية بشاشة كاملة عند النقر على بطاقات المؤشرات) */}
       {kpiModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-black/70 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-zinc-900 w-full h-full sm:h-[95vh] sm:max-w-[96vw] sm:rounded-3xl border-0 sm:border border-zinc-200 dark:border-zinc-700 shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-98 duration-200">
             
             {/* Modal Header */}
@@ -6226,7 +6130,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
 
       {/* 7. Detail Modal (عرض وتعديل تفاصيل الحركة وتذكرة المعاينة) */}
       {selectedRecord && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-3xl w-full border border-zinc-200 dark:border-zinc-700 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
             
             {/* Modal Header */}
@@ -6857,7 +6761,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
       {/* Baseline Comparison Modal (مثل رصيد الزيتون) */}
       <AnimatePresence>
         {isComparisonModalOpen && comparison.hasChanges && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -6944,7 +6848,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
 
       {/* Bulk Edit Modal - Designed with the exact same display style and cards as the Edit Modal */}
       {isBulkEditModalOpen && canEditFreshSupply && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-3xl w-full border border-zinc-200 dark:border-zinc-700 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
             
             {/* Modal Header */}
@@ -6969,7 +6873,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
                   type="button"
                   onClick={handleBulkSave}
                   disabled={isSavingBulk}
-                  className="px-4 py-1.5 bg-white/20 hover:bg-white/30 text-white font-black rounded-xl text-xs flex items-center gap-1.5 cursor-pointer backdrop-blur-xs transition-all disabled:opacity-50"
+                  className="px-4 py-1.5 bg-white/20 hover:bg-white/30 text-white font-black rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all disabled:opacity-50"
                   title={isRtl ? 'حفظ وتطبيق التعديلات' : 'Save & Apply'}
                 >
                   {isSavingBulk ? (
@@ -7523,7 +7427,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
 
       {/* Quick Quality Discount Modal - Restricted to Quality & Admin */}
       {quickDiscountRecord && canEditQualityDiscount && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-md w-full border border-zinc-200 dark:border-zinc-700 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col">
             {/* Header */}
             <div className="bg-gradient-to-r from-rose-600 to-amber-600 text-white p-5 flex items-center justify-between">
@@ -7652,7 +7556,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
 
       {/* Quick POST DOCUMENT Modal - Restricted to Warehouse & Admin */}
       {quickPostDocRecord && canEditPostDocument && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-md w-full border border-zinc-200 dark:border-zinc-700 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col">
             {/* Header */}
             <div className="bg-gradient-to-r from-indigo-700 to-blue-600 text-white p-5 flex items-center justify-between">
@@ -7749,7 +7653,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
       {/* Google Sheet URL Setup Modal (Pinned for all users via Firestore) */}
       <AnimatePresence>
         {showSheetModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}

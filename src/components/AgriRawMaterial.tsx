@@ -1215,7 +1215,7 @@ export default function AgriRawMaterialPage({ lang, user }: AgriRawMaterialProps
                 <thead className="sticky top-0 z-30 shadow-[0_2px_8px_-1px_rgba(0,0,0,0.05)]">
                   <tr>
                     {canEditOrDelete && (
-                      <th className="p-3.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-center z-30 w-10">
+                      <th className="p-3.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-center z-30 w-10">
                         <input
                           type="checkbox"
                           checked={filteredMaterials.length > 0 && selectedIds.length === filteredMaterials.length}
@@ -1230,24 +1230,24 @@ export default function AgriRawMaterialPage({ lang, user }: AgriRawMaterialProps
                         />
                       </th>
                     )}
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'التاريخ' : 'Date'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'الحركة' : 'Movement'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'رقم الحركة' : 'Mov. No'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'المورد' : 'Supplier'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'رقم الساب' : 'SAP No'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'رقم البوست' : 'Post No'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'إذن التسليم' : 'Delivery Note'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'الكود' : 'Code'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'الصنف' : 'Item Name'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'الحجم' : 'Size'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'الباتش' : 'Batch'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'الكمية' : 'Quantity'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'الوحدة' : 'Unit'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'السائق' : 'Driver'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'السيارة' : 'Vehicle'}</th>
-                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-right whitespace-nowrap">{isRtl ? 'ملاحظات' : 'Notes'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'التاريخ' : 'Date'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'الحركة' : 'Movement'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'رقم الحركة' : 'Mov. No'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'المورد' : 'Supplier'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'رقم الساب' : 'SAP No'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'رقم البوست' : 'Post No'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'إذن التسليم' : 'Delivery Note'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'الكود' : 'Code'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'الصنف' : 'Item Name'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'الحجم' : 'Size'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'الباتش' : 'Batch'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'الكمية' : 'Quantity'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'الوحدة' : 'Unit'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'السائق' : 'Driver'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'السيارة' : 'Vehicle'}</th>
+                    <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-right whitespace-nowrap">{isRtl ? 'ملاحظات' : 'Notes'}</th>
                     {canEditOrDelete && (
-                      <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 backdrop-blur-md text-center whitespace-nowrap z-20">{isRtl ? 'إجراءات' : 'Actions'}</th>
+                      <th className="p-3.5 font-bold text-zinc-700 dark:text-zinc-200 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/95 dark:bg-zinc-950/95 text-center whitespace-nowrap z-20">{isRtl ? 'إجراءات' : 'Actions'}</th>
                     )}
                   </tr>
                 </thead>
@@ -1770,7 +1770,7 @@ export default function AgriRawMaterialPage({ lang, user }: AgriRawMaterialProps
             </div>
 
             {/* Aggregated Total & Single-page scrollbar layout Footer */}
-            <div className="p-4 bg-zinc-100/90 dark:bg-zinc-950/90 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="p-4 bg-zinc-100/90 dark:bg-zinc-950/90 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row justify-between items-center gap-4">
               {/* Grand Total quantities of visible filtered list */}
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
@@ -1802,7 +1802,7 @@ export default function AgriRawMaterialPage({ lang, user }: AgriRawMaterialProps
       {/* CREATE & EDIT FORM MODAL */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -2111,7 +2111,7 @@ export default function AgriRawMaterialPage({ lang, user }: AgriRawMaterialProps
       {/* DELETE CONFIRMATION MODAL */}
       <AnimatePresence>
         {isDeleteConfirmOpen && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -2155,7 +2155,7 @@ export default function AgriRawMaterialPage({ lang, user }: AgriRawMaterialProps
       {/* BULK DELETE CONFIRMATION MODAL */}
       <AnimatePresence>
         {isBulkDeleteConfirmOpen && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}

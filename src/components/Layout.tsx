@@ -204,80 +204,11 @@ export default function Layout({
       !isDesktopMode && "flex-col"
     )} dir={isRtl ? 'rtl' : 'ltr'}>
 
-      {/* Side rail (desktop): logo, grouped pages, signed-in user */}
-      {activeTab !== 'kpis' && isDesktopMode && (
-        <aside className="hidden lg:flex fixed top-0 bottom-0 start-0 z-40 w-60 flex-col bg-white dark:bg-zinc-900 border-e border-zinc-200 dark:border-zinc-800">
-          <div className="h-16 shrink-0 flex items-center justify-center px-4 border-b border-zinc-200 dark:border-zinc-800">
-            <div className="rounded-xl dark:bg-white dark:px-2 dark:py-1 select-none">
-              {logoImg("h-10 w-auto object-contain max-w-[180px] mix-blend-multiply")}
-            </div>
-          </div>
 
-          <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5" aria-label={isRtl ? 'صفحات التطبيق' : 'App pages'}>
-            {groupedMenu.map((group) => (
-              <div key={group.label}>
-                <p className="px-3 mb-1.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-600">{group.label}</p>
-                <div className="space-y-0.5">
-                  {group.items.map((item) => {
-                    const active = activeTab === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() => setActiveTab(item.id)}
-                        aria-current={active ? 'page' : undefined}
-                        className={cn(
-                          "relative w-full flex items-center gap-3 ps-3 pe-3 py-2 rounded-xl text-[13px] transition-colors text-start",
-                          active
-                            ? "bg-emerald-600/10 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300 font-bold"
-                            : "text-zinc-600 dark:text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 hover:text-zinc-900 dark:hover:text-zinc-200 font-medium"
-                        )}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="rail-indicator"
-                            className="absolute start-0 top-1.5 bottom-1.5 w-1 rounded-full bg-lime-500"
-                          />
-                        )}
-                        <item.icon size={17} className={cn("shrink-0", active ? "text-emerald-600 dark:text-emerald-300" : "")} />
-                        <span className="truncate">{item.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </nav>
-
-          {user && (
-            <div className="shrink-0 p-3 border-t border-zinc-200 dark:border-zinc-800">
-              <div className="flex items-center gap-3 p-2">
-                <div className="w-9 h-9 shrink-0 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
-                  {initials}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[13px] font-bold truncate text-zinc-900 dark:text-zinc-50">{user.displayName || user.username}</p>
-                  {user.role && <p className="text-[11px] truncate text-zinc-500 dark:text-zinc-600">{user.role}</p>}
-                </div>
-                <button
-                  onClick={onLogout}
-                  title={isRtl ? 'تسجيل الخروج' : 'Log out'}
-                  aria-label={isRtl ? 'تسجيل الخروج' : 'Log out'}
-                  className="p-2 rounded-xl text-zinc-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
-                >
-                  <LogOut size={17} />
-                </button>
-              </div>
-            </div>
-          )}
-        </aside>
-      )}
 
       {/* Top bar */}
       {activeTab !== 'kpis' && (
-        <div className={cn(
-          "fixed top-0 end-0 start-0 z-50 flex items-center justify-between px-4 h-14 bg-white/90 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800 backdrop-blur-md",
-          isDesktopMode && "lg:start-60"
-        )}>
+        <div className="fixed top-0 end-0 start-0 z-50 flex items-center justify-between px-4 h-14 bg-white/90 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800">
 
           {/* Connection status */}
           <div className="flex items-center gap-3 shrink-0 z-10">
@@ -353,12 +284,9 @@ export default function Layout({
         </div>
       )}
 
-      {/* Bottom navigation (phones and mobile mode) */}
+      {/* Bottom navigation (always visible at bottom) */}
       {activeTab !== 'kpis' && (
-        <div className={cn(
-          "fixed bottom-0 start-0 end-0 z-50 h-16 bg-white/95 dark:bg-zinc-900/95 border-t border-zinc-200 dark:border-zinc-800 backdrop-blur-md flex items-center overflow-x-auto scrollbar-none px-2 select-none",
-          isDesktopMode && "lg:hidden"
-        )}>
+        <div className="fixed bottom-0 start-0 end-0 z-50 h-16 bg-white/95 dark:bg-zinc-900/95 border-t border-zinc-200 dark:border-zinc-800 flex items-center overflow-x-auto scrollbar-none px-2 select-none">
           <div className="flex items-center gap-1 md:gap-2 min-w-max mx-auto">
             {filteredMenuItems.map((item) => (
               <button
@@ -390,7 +318,7 @@ export default function Layout({
       <main className={cn(
         "flex-1 min-h-screen w-full transition-all duration-200",
         activeTab === 'kpis' ? "pt-0" : "pt-14",
-        activeTab !== 'kpis' && (isDesktopMode ? "pb-16 lg:pb-0 lg:ps-60" : "pb-16")
+        activeTab !== 'kpis' && "pb-16"
       )}>
         <div className={cn(
           widthMode === 'ultra' ? "max-w-[1850px] mx-auto w-full" :
@@ -458,7 +386,7 @@ export default function Layout({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 10 }}
               className={cn(
-                "p-3 rounded-3xl border shadow-2xl flex flex-col gap-1 max-h-[70vh] overflow-y-auto w-64 backdrop-blur-md mb-2",
+                "p-3 rounded-3xl border shadow-2xl flex flex-col gap-1 max-h-[70vh] overflow-y-auto w-64 mb-2",
                 isDark ? "bg-zinc-900/95 border-zinc-800 text-zinc-100" : "bg-white/95 border-zinc-200 text-zinc-900"
               )}
             >
@@ -517,7 +445,7 @@ export default function Layout({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             onClick={() => setShowInstallModal(false)}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60"
           />
           <motion.div 
             initial={{ opacity: 0, scale: 0.9, y: 20 }}

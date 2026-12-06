@@ -1008,7 +1008,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
         
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] font-semibold text-emerald-200">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-semibold text-emerald-200">
               <ShoppingBag size={13} />
               <span>{isRtl ? 'دورة عمل أوامر التوريد والتسعير' : 'Purchase Orders & Pricing Lifecycle'}</span>
             </div>
@@ -1056,7 +1056,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
                   setInputSheetUrl(sheetUrl);
                   setShowSheetModal(true);
                 }}
-                className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition-all active:scale-95 cursor-pointer"
                 title={isRtl ? 'إعداد وتثبيت رابط شيت أوامر التوريد لجميع المستخدمين' : 'Configure Google Sheet URL for All Users'}
               >
                 <FileSpreadsheet size={16} className="text-emerald-400" />
@@ -1079,7 +1079,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
 
             <button
               onClick={handleExportCSV}
-              className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition-all active:scale-95 cursor-pointer"
               title={isRtl ? 'تصدير إكسل' : 'Export Excel'}
             >
               <FileSpreadsheet size={16} />
@@ -2059,7 +2059,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
       {/* MODAL 1 & Edit: Registration Form (Stage 1) / Edit                        */}
       {/* ========================================================================= */}
       {(isCreateModalOpen || isEditModalOpen) && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -2425,7 +2425,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
       {/* MODAL 2: Stage 2 - Approval Modal                                         */}
       {/* ========================================================================= */}
       {isApproveModalOpen && selectedOrder && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -2510,7 +2510,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
       {/* MODAL 3: Rejection Modal                                                  */}
       {/* ========================================================================= */}
       {isRejectModalOpen && selectedOrder && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -2575,7 +2575,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
       {/* MODAL 4: Stage 3 - Execution Modal (PO Generation)                        */}
       {/* ========================================================================= */}
       {isExecuteModalOpen && selectedOrder && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -2790,7 +2790,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
       {/* MODAL 5: Printable Purchase Order Official Voucher Modal                 */}
       {/* ========================================================================= */}
       {isViewModalOpen && selectedOrder && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-black/60 overflow-y-auto">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -2810,7 +2810,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
       {/* MODAL 6: Stage 4 - Actual Receipt Recording Modal                         */}
       {/* ========================================================================= */}
       {isReceiveModalOpen && selectedOrder && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -3031,7 +3031,7 @@ export default function PurchaseOrders({ lang, user }: PurchaseOrdersProps) {
       {/* Google Sheet URL Setup Modal (Pinned for all users via Firestore) */}
       <AnimatePresence>
         {showSheetModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
