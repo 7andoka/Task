@@ -19,6 +19,12 @@ export type UserRole =
   | 'Execution Officer'
   | 'Pricing Officer'
   | 'Accounts'
+  | 'Sales'
+  | 'Procurement'
+  | 'المبيعات'
+  | 'المشتريات'
+  | 'تشغيل جودة'
+  | 'تشغيل مشتريات'
   | 'حسابات'
   | 'مسئول التسجيل'
   | 'مسئول الاعتماد'
@@ -452,5 +458,140 @@ export interface SalesOrderRecord {
   updatedBy?: string;        // القائم بالتعديل
   raw: Record<string, string>; // البيانات الأصلية الخام
 }
+
+// ==========================================
+// Sample Request Management Types (إدارة طلبات العينات)
+// ==========================================
+export type SampleRequestStatus =
+  | 'New Request'              // طلب جديد
+  | 'Pending Quality'          // بانتظار مراجعة الجودة
+  | 'Quality Approved'         // تم اعتماد المواصفات
+  | 'Returned to Sales'        // إرجاع للمبيعات لاستكمال البيانات
+  | 'Pending Procurement'      // بانتظار المشتريات
+  | 'Procurement Confirmed'    // تم تأكيد الطلب
+  | 'In Progress'              // جاري توفير العينة
+  | 'Arrived'                  // وصلت العينة
+  | 'Rejected'                 // مرفوض
+  | 'Cancelled';               // ملغي
+
+export type SampleDepartment = 'Sales' | 'Quality' | 'Procurement' | 'Admin';
+
+export type DelayParty = 'Supplier' | 'Procurement' | 'Quality' | 'Sales' | 'Incomplete Info' | 'Logistics' | 'Other';
+
+export interface SampleRequestAttachment {
+  id: string;
+  name: string;
+  url?: string;
+  dataUrl?: string;
+  size?: number;
+  type?: string;
+  uploadedAt: string;
+  uploadedBy: string;
+}
+
+export interface SampleRequestTimelineEvent {
+  id: string;
+  timestamp: string;
+  userId: string;
+  userName: string;
+  userRole?: string;
+  department: SampleDepartment;
+  action: string;
+  actionType: 'created' | 'quality_approved' | 'quality_rejected' | 'returned_to_sales' | 'procurement_confirmed' | 'arrived' | 'delay_logged' | 'cancelled' | 'updated';
+  statusBefore?: SampleRequestStatus;
+  statusAfter: SampleRequestStatus;
+  notes?: string;
+  metadata?: Record<string, any>;
+}
+
+export interface SampleRequestDelayLog {
+  id: string;
+  loggedAt: string;
+  loggedBy: string;
+  loggedByName: string;
+  responsibleParty: DelayParty;
+  responsiblePartyAr: string;
+  delayDurationDays: number;
+  reason: string;
+  correctiveAction?: string;
+}
+
+export interface SampleRequestPerformanceTargets {
+  salesSubmissionHours: number;
+  qualityReviewHours: number;
+  procurementConfirmHours: number;
+  supplierLeadDays: number;
+  totalCycleDays: number;
+}
+
+export interface SampleRequest {
+  id: string;
+  requestNumber: string;
+  status: SampleRequestStatus;
+  currentDepartment: SampleDepartment;
+
+  // Phase 1: Sales Request
+  requestDate: string;
+  customerName: string;
+  productName: string;
+  requestedQuantity: string;
+  reasonForRequest: string;
+  requiredDeliveryDate: string;
+  salesResponsibleId: string;
+  salesResponsibleName: string;
+  salesNotes?: string;
+  salesAttachments?: SampleRequestAttachment[];
+
+  // Phase 2: Quality Review & Specifications
+  qualityReceivedAt?: string;
+  qualityReviewDate?: string;
+  requiredSpecifications?: string;
+  qualityRequirements?: string;
+  approvedSampleQuantity?: string;
+  sampleType?: string;
+  qualityDecision?: 'Approved' | 'Rejected' | 'Modification Requested';
+  qualityNotes?: string;
+  qualityResponsibleId?: string;
+  qualityResponsibleName?: string;
+  returnReason?: string;
+  returnedAt?: string;
+  resubmittedAt?: string;
+
+  // Phase 3: Procurement Confirmation & ETA
+  procurementReceivedAt?: string;
+  supplierName?: string;
+  procurementConfirmation?: boolean;
+  supplierConfirmationDate?: string;
+  expectedArrivalDate?: string;
+  purchaseOrderNumber?: string;
+  procurementResponsibleId?: string;
+  procurementResponsibleName?: string;
+  procurementNotes?: string;
+  procurementAttachments?: SampleRequestAttachment[];
+
+  // Phase 4: Arrival Confirmation
+  actualArrivalDate?: string;
+  receivedQuantity?: string;
+  arrivalConfirmed?: boolean;
+  arrivalConfirmedAt?: string;
+  arrivalConfirmedBy?: string;
+  arrivalConfirmedByName?: string;
+  deliveryNotes?: string;
+  arrivalAttachments?: SampleRequestAttachment[];
+
+  // Delay & Tracking Metrics
+  isDelayed?: boolean;
+  delayDays?: number;
+  delayLogs?: SampleRequestDelayLog[];
+
+  // Full Timeline & Audit Log
+  timeline: SampleRequestTimelineEvent[];
+
+  // Timestamps
+  createdAt: string;
+  lastUpdatedAt: string;
+  updatedBy?: string;
+}
+
 
 

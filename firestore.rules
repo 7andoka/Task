@@ -56,5 +56,13 @@ service cloud.firestore {
     match /fresh_supply_overrides/{overrideId} {
       allow read, write: if true;
     }
+
+    match /sample_requests/{requestId} {
+      allow read, write: if true;
+    }
+
+    match /sample_requests_config/{configId} {
+      allow read, write: if true;
+    }
   }
 }

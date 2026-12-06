@@ -1,6 +1,6 @@
-import { UserProfile, Task, Subtask, Comment, Notification, AuditLog, SupplyMovement, AgriRawMaterial, PurchaseOrder } from '../types';
+import { UserProfile, Task, Subtask, Comment, Notification, AuditLog, SupplyMovement, AgriRawMaterial, PurchaseOrder, SampleRequest, SampleRequestPerformanceTargets } from '../types';
 import { auth, db } from '../firebase';
-import { collection, doc, getDocs, getDoc, setDoc, getDocFromServer, query, where, deleteDoc, orderBy } from 'firebase/firestore';
+import { collection, doc, getDocs, getDoc, setDoc, getDocFromServer, query, where, deleteDoc, orderBy, onSnapshot } from 'firebase/firestore';
 import { COLLECTIONS } from '../constants';
 
 export enum OperationType {
@@ -387,6 +387,82 @@ export const storageService = {
       await deleteDoc(doc(db, COLLECTIONS.PURCHASE_ORDERS, id));
     } catch (error) {
       handleFirestoreError(error, OperationType.DELETE, `${COLLECTIONS.PURCHASE_ORDERS}/${id}`);
+    }
+  },
+
+  // Sample Request Methods (إدارة طلبات العينات)
+  getSampleRequests: async (): Promise<SampleRequest[]> => {
+    try {
+      const snapshot = await getDocs(query(collection(db, COLLECTIONS.SAMPLE_REQUESTS), orderBy('createdAt', 'desc')));
+      return snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id } as SampleRequest));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, COLLECTIONS.SAMPLE_REQUESTS);
+    }
+  },
+
+  saveSampleRequest: async (req: SampleRequest): Promise<void> => {
+    try {
+      const cleanData = { ...req };
+      // Strip undefined fields to ensure clean Firestore serialization
+      Object.keys(cleanData).forEach(key => {
+        if ((cleanData as any)[key] === undefined) {
+          delete (cleanData as any)[key];
+        }
+      });
+      await setDoc(doc(db, COLLECTIONS.SAMPLE_REQUESTS, req.id), cleanData);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, `${COLLECTIONS.SAMPLE_REQUESTS}/${req.id}`);
+    }
+  },
+
+  deleteSampleRequest: async (id: string): Promise<void> => {
+    try {
+      await deleteDoc(doc(db, COLLECTIONS.SAMPLE_REQUESTS, id));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `${COLLECTIONS.SAMPLE_REQUESTS}/${id}`);
+    }
+  },
+
+  subscribeToSampleRequests: (callback: (requests: SampleRequest[]) => void) => {
+    try {
+      const q = query(collection(db, COLLECTIONS.SAMPLE_REQUESTS), orderBy('createdAt', 'desc'));
+      return onSnapshot(q, (snapshot) => {
+        const requests = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id } as SampleRequest));
+        callback(requests);
+      }, (error) => {
+        console.error("Error subscribing to sample requests:", error);
+      });
+    } catch (err) {
+      console.error("Failed to setup sample requests subscription:", err);
+      return () => {};
+    }
+  },
+
+  getSampleRequestTargets: async (): Promise<SampleRequestPerformanceTargets> => {
+    const defaultTargets: SampleRequestPerformanceTargets = {
+      salesSubmissionHours: 4,
+      qualityReviewHours: 24,
+      procurementConfirmHours: 48,
+      supplierLeadDays: 5,
+      totalCycleDays: 8
+    };
+    try {
+      const docSnap = await getDoc(doc(db, COLLECTIONS.SAMPLE_REQUESTS_CONFIG, 'targets'));
+      if (docSnap.exists()) {
+        return { ...defaultTargets, ...docSnap.data() } as SampleRequestPerformanceTargets;
+      }
+      return defaultTargets;
+    } catch (error) {
+      console.warn("Could not load sample request targets, returning defaults", error);
+      return defaultTargets;
+    }
+  },
+
+  saveSampleRequestTargets: async (targets: SampleRequestPerformanceTargets): Promise<void> => {
+    try {
+      await setDoc(doc(db, COLLECTIONS.SAMPLE_REQUESTS_CONFIG, 'targets'), targets);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, `${COLLECTIONS.SAMPLE_REQUESTS_CONFIG}/targets`);
     }
   },
 };

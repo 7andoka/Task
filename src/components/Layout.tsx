@@ -30,7 +30,8 @@ import {
   FileText,
   Boxes,
   ShoppingCart,
-  Cylinder
+  Cylinder,
+  FlaskConical
 } from 'lucide-react';
 import { translations } from '../i18n';
 import { Language, UserProfile } from '../types';
@@ -128,6 +129,7 @@ export default function Layout({
     { id: 'freshSupply', label: t.freshSupply, icon: Sprout },
     { id: 'purchaseOrders', label: t.purchaseOrders, icon: FileText },
     { id: 'salesOrders', label: t.salesOrders, icon: ShoppingCart },
+    { id: 'sampleRequests', label: t.sampleRequests, icon: FlaskConical },
     { id: 'rawMaterialsInventory', label: t.rawMaterialsInventory, icon: Layers },
     { id: 'coldStorage', label: t.coldStorage, icon: Snowflake },
     { id: 'rawMaterial', label: t.rawMaterial, icon: Package },

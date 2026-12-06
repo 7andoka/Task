@@ -224,6 +224,26 @@
         "updatedBy": { "type": "string" }
       },
       "required": ["id", "updatedAt"]
+    },
+    "SampleRequest": {
+      "title": "SampleRequest",
+      "description": "Sample request workflow across Sales, Quality, and Procurement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "requestNumber": { "type": "string" },
+        "status": { "type": "string" },
+        "currentDepartment": { "type": "string" },
+        "customerName": { "type": "string" },
+        "productName": { "type": "string" },
+        "requestedQuantity": { "type": "string" },
+        "reasonForRequest": { "type": "string" },
+        "requiredDeliveryDate": { "type": "string" },
+        "salesResponsibleName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "requestNumber", "status", "currentDepartment", "customerName", "productName", "createdAt"]
     }
   },
   "firestore": {
@@ -237,6 +257,8 @@
     "third_party_processing": { "schema": "ProcessingJob", "description": "Third-party processing jobs collection" },
     "agri_raw_material": { "schema": "AgriRawMaterial", "description": "Agricultural raw materials movements collection" },
     "purchase_orders": { "schema": "PurchaseOrder", "description": "Purchase orders workflow collection" },
-    "fresh_supply_overrides": { "schema": "FreshSupplyOverride", "description": "Fresh supply movement custom data and overrides" }
+    "fresh_supply_overrides": { "schema": "FreshSupplyOverride", "description": "Fresh supply movement custom data and overrides" },
+    "sample_requests": { "schema": "SampleRequest", "description": "Sample requests lifecycle collection" },
+    "sample_requests_config": { "schema": "object", "description": "Config and performance targets for sample requests" }
   }
 }

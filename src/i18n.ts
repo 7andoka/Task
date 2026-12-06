@@ -170,7 +170,8 @@ export const translations = {
     approvalOfficer: "مسئول الاعتماد",
     executionOfficer: "مسئول التنفيذ",
     pricingOfficer: "مسئول التسعير",
-    accounts: "حسابات"
+    accounts: "حسابات",
+    sampleRequests: "إدارة طلبات العينات"
   },
   en: {
     warehouseManager: "Warehouse Manager",
@@ -343,6 +344,7 @@ export const translations = {
     approvalOfficer: "Approval Officer",
     executionOfficer: "Execution Officer",
     pricingOfficer: "Pricing Officer",
-    accounts: "Accounts"
+    accounts: "Accounts",
+    sampleRequests: "Sample Requests"
   }
 };

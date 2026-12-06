@@ -19,4 +19,7 @@ export const COLLECTIONS = {
   FRESH_SUPPLY_OVERRIDES: 'fresh_supply_overrides',
   SALES_ORDERS: 'sales_orders',
   SALES_ORDERS_OVERRIDES: 'sales_orders_overrides',
+  SAMPLE_REQUESTS: 'sample_requests',
+  SAMPLE_REQUESTS_CONFIG: 'sample_requests_config',
 };
+

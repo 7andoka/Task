@@ -20,6 +20,7 @@ import ScaleReports from './components/ScaleReports';
 import FreshSupply from './components/FreshSupply';
 import PurchaseOrders from './components/PurchaseOrders';
 import SalesOrders from './components/SalesOrders';
+import SampleRequestManagement from './components/SampleRequestManagement';
 import Barrels from './components/Barrels';
 import OfflineScreen from './components/OfflineScreen';
 import ForcePasswordChange from './components/ForcePasswordChange';
@@ -53,6 +54,7 @@ export default function App() {
       { id: 'freshSupply' },
       { id: 'purchaseOrders' },
       { id: 'salesOrders' },
+      { id: 'sampleRequests' },
       { id: 'rawMaterialsInventory' },
       { id: 'coldStorage' },
       { id: 'rawMaterial' },
@@ -522,6 +524,8 @@ export default function App() {
         return <PurchaseOrders lang={lang} user={user} />;
       case 'salesOrders':
         return <SalesOrders lang={lang} user={user} />;
+      case 'sampleRequests':
+        return <SampleRequestManagement lang={lang} user={user} />;
       case 'rawMaterialsInventory':
         return <RawMaterialsInventory lang={lang} />;
       case 'coldStorage':
