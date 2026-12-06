@@ -50,10 +50,10 @@ export default function Dashboard({ lang, user, tasks }: DashboardProps) {
   };
 
   const chartData = [
-    { name: t.completed, value: stats.completed, color: '#10b981' }, // emerald-500
-    { name: t.delayed, value: stats.delayed, color: '#ef4444' }, // red-500
+    { name: t.completed, value: stats.completed, color: '#14958a' }, // emerald-500
+    { name: t.delayed, value: stats.delayed, color: '#d94a3d' }, // red-500
     { name: t.pendingReview, value: stats.pendingReview, color: '#a855f7' }, // purple-500
-    { name: t.pending, value: stats.pending, color: '#f59e0b' }, // amber-500
+    { name: t.pending, value: stats.pending, color: '#d9971a' }, // amber-500
   ];
 
   const pieData = chartData.filter(d => d.value > 0);

@@ -67,9 +67,9 @@ interface FreshItemsDashboardProps {
 }
 
 const CHART_PALETTE = [
-  '#10b981', '#06b6d4', '#f59e0b', '#8b5cf6', 
-  '#ec4899', '#3b82f6', '#14b8a6', '#f97316', 
-  '#6366f1', '#84cc16', '#eab308', '#0ea5e9'
+  '#14958a', '#2a9db0', '#d9971a', '#8d68ad', 
+  '#c2557f', '#2f86b5', '#2aa595', '#e0782b', 
+  '#5d78b8', '#a4c639', '#eab308', '#0ea5e9'
 ];
 
 export const FreshItemsDashboard: React.FC<FreshItemsDashboardProps> = ({
@@ -601,7 +601,7 @@ export const FreshItemsDashboard: React.FC<FreshItemsDashboardProps> = ({
                         labelFormatter={(lbl, p) => p?.[0]?.payload?.fullName || lbl}
                         contentStyle={{ backgroundColor: '#18181b', borderRadius: '12px', border: 'none', color: '#fff', fontSize: '11px' }}
                       />
-                      <Bar dataKey="tons" fill="#10b981" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="tons" fill="#14958a" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

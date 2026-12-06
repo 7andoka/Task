@@ -1645,14 +1645,14 @@ export default function KPIDashboard({ lang, user, isDark = true, setIsDark }: K
               <YAxis tick={{ fontSize: 9, fontWeight: 'bold' }} stroke="#888" />
               <Tooltip contentStyle={{ fontSize: 10, direction: 'rtl', borderRadius: 12 }} />
               <Line type="monotone" name="efficiency" dataKey="efficiency" stroke="#0E5F59" strokeWidth={2.5} dot={{ r: 3 }} />
-              <Line type="monotone" name="waste" dataKey="waste" stroke="#98C21E" strokeWidth={2.5} dot={{ r: 3 }} />
+              <Line type="monotone" name="waste" dataKey="waste" stroke="#a4c639" strokeWidth={2.5} dot={{ r: 3 }} />
               <Line type="monotone" name="rework" dataKey="rework" stroke="#D48C00" strokeWidth={2.5} dot={{ r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
         <div className={`flex justify-center gap-3 font-black text-zinc-950 dark:text-zinc-200 select-none ${isTvMode ? 'text-[9px] pt-0.5' : 'text-[10px] pt-1'}`}>
           <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#0E5F59]" />الكفاءة الإنتاجية (%)</span>
-          <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#98C21E]" />Product Waste (%)</span>
+          <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#a4c639]" />Product Waste (%)</span>
           <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#D48C00]" />Rework (%)</span>
         </div>
       </div>
@@ -2285,7 +2285,7 @@ export default function KPIDashboard({ lang, user, isDark = true, setIsDark }: K
                     />
                   </div>
                   <div className="text-right select-none">
-                    <h3 className={`text-xs md:text-sm font-bold tracking-wide transition-colors duration-300 ${isCurrentDark ? 'text-[#98C21E]' : 'text-[#81A017]'}`}>
+                    <h3 className={`text-xs md:text-sm font-bold tracking-wide transition-colors duration-300 ${isCurrentDark ? 'text-[#a4c639]' : 'text-[#81A017]'}`}>
                       ريتش لاند للصناعات الغذائية
                     </h3>
                   </div>
@@ -2331,7 +2331,7 @@ export default function KPIDashboard({ lang, user, isDark = true, setIsDark }: K
                     <h2 className={`text-sm md:text-base font-black tracking-wide font-sans transition-colors duration-300 ${isCurrentDark ? 'text-zinc-100' : 'text-[#0E5F59]'}`}>
                       لوحة متابعة مؤشرات الأداء اليومية
                     </h2>
-                    <h3 className={`text-[9px] md:text-[10px] font-bold tracking-wide transition-colors duration-300 ${isCurrentDark ? 'text-[#98C21E]' : 'text-[#81A017]'}`}>
+                    <h3 className={`text-[9px] md:text-[10px] font-bold tracking-wide transition-colors duration-300 ${isCurrentDark ? 'text-[#a4c639]' : 'text-[#81A017]'}`}>
                       ريتش لاند للصناعات الغذائية
                     </h3>
                   </div>
@@ -2622,14 +2622,14 @@ export default function KPIDashboard({ lang, user, isDark = true, setIsDark }: K
                       <YAxis tick={{ fontSize: 9, fontWeight: 'bold' }} stroke="#888" />
                       <Tooltip contentStyle={{ fontSize: 10, direction: 'rtl', borderRadius: 12 }} />
                       <Line type="monotone" name="efficiency" dataKey="efficiency" stroke="#0E5F59" strokeWidth={2.5} dot={{ r: 3 }} />
-                      <Line type="monotone" name="waste" dataKey="waste" stroke="#98C21E" strokeWidth={2.5} dot={{ r: 3 }} />
+                      <Line type="monotone" name="waste" dataKey="waste" stroke="#a4c639" strokeWidth={2.5} dot={{ r: 3 }} />
                       <Line type="monotone" name="rework" dataKey="rework" stroke="#D48C00" strokeWidth={2.5} dot={{ r: 3 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
                 <div className="flex justify-center gap-3 text-[10px] font-black text-zinc-950 dark:text-zinc-200 pt-1 select-none">
                   <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#0E5F59]" />الكفاءة الإنتاجية (%)</span>
-                  <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#98C21E]" />Product Waste (%)</span>
+                  <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#a4c639]" />Product Waste (%)</span>
                   <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#D48C00]" />Rework (%)</span>
                 </div>
               </div>

@@ -64,9 +64,9 @@ interface FreshSuppliersDashboardProps {
 }
 
 const CHART_PALETTE = [
-  '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', 
-  '#ec4899', '#06b6d4', '#f97316', '#6366f1', 
-  '#14b8a6', '#84cc16', '#eab308', '#0ea5e9'
+  '#8d68ad', '#2f86b5', '#14958a', '#d9971a', 
+  '#c2557f', '#2a9db0', '#e0782b', '#5d78b8', 
+  '#2aa595', '#a4c639', '#eab308', '#0ea5e9'
 ];
 
 export const FreshSuppliersDashboard: React.FC<FreshSuppliersDashboardProps> = ({
@@ -489,7 +489,7 @@ export const FreshSuppliersDashboard: React.FC<FreshSuppliersDashboardProps> = (
                         labelFormatter={(lbl, p) => p?.[0]?.payload?.fullName || lbl}
                         contentStyle={{ backgroundColor: '#18181b', borderRadius: '12px', border: 'none', color: '#fff', fontSize: '11px' }}
                       />
-                      <Bar dataKey="tons" fill="#8b5cf6" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="tons" fill="#8d68ad" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

@@ -1415,12 +1415,12 @@ export default function OliveStock({ lang, user }: OliveStockProps) {
           value: qty,
           percentage,
           color: location.toLowerCase().includes('richland') 
-            ? '#3b82f6' // Blue for Richland
+            ? '#2f86b5' // Blue for Richland
             : location.toLowerCase().includes('olive land') 
               ? '#d946ef' // Fuchsia/Indigo for Olive Land
               : location.toLowerCase().includes('jps')
-                ? '#10b981' // Emerald for JPS Warehouse
-                : ['#0ea5e9', '#8b5cf6', '#14b8a6', '#f43f5e', '#eab308'][idx % 5] // Multi-color rotation
+                ? '#14958a' // Emerald for JPS Warehouse
+                : ['#0ea5e9', '#8d68ad', '#2aa595', '#f43f5e', '#eab308'][idx % 5] // Multi-color rotation
         };
       })
       .filter(item => item.value > 0)
@@ -1434,7 +1434,7 @@ export default function OliveStock({ lang, user }: OliveStockProps) {
         name: getAnalysisLabel(id),
         value: qty,
         percentage: stats.totalQty > 0 ? (qty / stats.totalQty) * 100 : 0,
-        color: id === 'Not free' ? '#f43f5e' : id === 'free' ? '#10b981' : id === 'within limits' ? '#3b82f6' : '#71717a'
+        color: id === 'Not free' ? '#f43f5e' : id === 'free' ? '#14958a' : id === 'within limits' ? '#2f86b5' : '#71717a'
       }))
       .filter(item => item.value > 0)
       .sort((a, b) => b.value - a.value);
@@ -1482,15 +1482,15 @@ export default function OliveStock({ lang, user }: OliveStockProps) {
   }, [drillDown, filteredDataset, selectedSizes]);
 
   const VARIETY_COLORS: Record<string, string> = {
-    Manzanilla: '#f59e0b',
-    Picual: '#10b981',
-    Akas: '#8b5cf6',
-    Azizi: '#06b6d4',
-    Kobrosi: '#3b82f6',
-    Kalamata: '#6366f1',
+    Manzanilla: '#d9971a',
+    Picual: '#14958a',
+    Akas: '#8d68ad',
+    Azizi: '#2a9db0',
+    Kobrosi: '#2f86b5',
+    Kalamata: '#5d78b8',
     Dolsy: '#f43f5e',
     'Nour Sabah': '#0d9488',
-    Baldiat: '#84cc16',
+    Baldiat: '#a4c639',
     Karotina: '#ea580c',
     Tofahi: '#059669',
     Hamed: '#eab308',
@@ -1504,9 +1504,9 @@ export default function OliveStock({ lang, user }: OliveStockProps) {
     'Old Materials': '#64748b',
     Jalapeno: '#dc2626',
     Banana: '#facc15',
-    Pepperoncini: '#f97316',
+    Pepperoncini: '#e0782b',
     Lombardy: '#e11d48',
-    Pepper: '#ef4444'
+    Pepper: '#d94a3d'
   };
 
   const handleExportToExcel = () => {

@@ -54,9 +54,9 @@ export default function Analytics({ lang, user, tasks, users }: AnalyticsProps) 
 
   const priorityData = [
     { name: t.low, value: tasks.filter(t => t.priority === 'Low').length, color: '#71717a' },
-    { name: t.medium, value: tasks.filter(t => t.priority === 'Medium').length, color: '#3b82f6' },
-    { name: t.high, value: tasks.filter(t => t.priority === 'High').length, color: '#f97316' },
-    { name: t.urgent, value: tasks.filter(t => t.priority === 'Urgent').length, color: '#ef4444' },
+    { name: t.medium, value: tasks.filter(t => t.priority === 'Medium').length, color: '#2f86b5' },
+    { name: t.high, value: tasks.filter(t => t.priority === 'High').length, color: '#e0782b' },
+    { name: t.urgent, value: tasks.filter(t => t.priority === 'Urgent').length, color: '#d94a3d' },
   ];
 
   const exportToPDF = () => {
@@ -134,7 +134,7 @@ export default function Analytics({ lang, user, tasks, users }: AnalyticsProps) 
                 <Tooltip 
                   contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                 />
-                <Bar dataKey="rate" fill="#10b981" radius={[0, 8, 8, 0]} />
+                <Bar dataKey="rate" fill="#14958a" radius={[0, 8, 8, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

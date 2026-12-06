@@ -2919,10 +2919,10 @@ export default function ThirdPartyProcessing({ lang, user }: ThirdPartyProcessin
           @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
           body { font-family: 'Inter', sans-serif; padding: 40px; color: #1a1a1a; direction: ${direction}; margin: 0; }
           .container { max-width: 800px; margin: 0 auto; border: 1px solid #e5e7eb; padding: 40px; border-radius: 20px; }
-          .header { display: flex; justify-content: space-between; align-items: start; border-bottom: 2px solid #10b981; padding-bottom: 20px; margin-bottom: 30px; }
-          .title-group h1 { font-size: 28px; font-weight: 800; color: #10b981; margin: 0; }
+          .header { display: flex; justify-content: space-between; align-items: start; border-bottom: 2px solid #14958a; padding-bottom: 20px; margin-bottom: 30px; }
+          .title-group h1 { font-size: 28px; font-weight: 800; color: #14958a; margin: 0; }
           .title-group p { font-size: 14px; color: #6b7280; margin: 5px 0 0 0; }
-          .date-badge { background: #f0fdf4; color: #10b981; padding: 8px 16px; rounded: 12px; font-weight: bold; font-size: 14px; border: 1px solid #d1fae5; border-radius: 10px; }
+          .date-badge { background: #f0fdf4; color: #14958a; padding: 8px 16px; rounded: 12px; font-weight: bold; font-size: 14px; border: 1px solid #d1fae5; border-radius: 10px; }
           
           .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 40px; }
           .info-card { background: #f9fafb; padding: 16px; border-radius: 16px; border: 1px solid #f3f4f6; }

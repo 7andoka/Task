@@ -114,15 +114,15 @@ export const detectSalesVariety = (descr: string): string => {
 };
 
 const VARIETY_COLORS: Record<string, string> = {
-  Manzanilla: '#10b981',
-  Picual: '#06b6d4',
-  Kalamata: '#8b5cf6',
-  Akas: '#f59e0b',
-  Azizi: '#ec4899',
-  Kobrosi: '#6366f1',
-  Dolsy: '#14b8a6',
-  'Nour Sabah': '#84cc16',
-  Pepper: '#ef4444',
+  Manzanilla: '#14958a',
+  Picual: '#2a9db0',
+  Kalamata: '#8d68ad',
+  Akas: '#d9971a',
+  Azizi: '#c2557f',
+  Kobrosi: '#5d78b8',
+  Dolsy: '#2aa595',
+  'Nour Sabah': '#a4c639',
+  Pepper: '#d94a3d',
   Other: '#94a3b8'
 };
 
@@ -2587,7 +2587,7 @@ export default function SalesOrders({ lang, user }: SalesOrdersProps) {
                             return null;
                           }} 
                         />
-                        <Bar dataKey="tons" fill="#3b82f6" radius={[8, 8, 0, 0]} />
+                        <Bar dataKey="tons" fill="#2f86b5" radius={[8, 8, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

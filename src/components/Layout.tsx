@@ -168,114 +168,216 @@ export default function Layout({
     return false;
   });
 
+  // Navigation groups: the rail shows the 17 pages in five groups so they can be scanned
+  const navGroups: { label: string; ids: string[] }[] = [
+    { label: isRtl ? 'العمليات اليومية' : 'Daily operations', ids: ['scaleReports', 'supplyTracking', 'barrels', 'freshSupply', 'coldStorage'] },
+    { label: isRtl ? 'الطلبات' : 'Orders', ids: ['purchaseOrders', 'salesOrders', 'sampleRequests'] },
+    { label: isRtl ? 'المخزون والتصنيع' : 'Stock and processing', ids: ['rawMaterialsInventory', 'rawMaterial', 'oliveStock', 'finishedSemiFinished', 'thirdPartyProcessing'] },
+    { label: isRtl ? 'العمل' : 'Work', ids: ['tasks', 'team'] },
+    { label: isRtl ? 'الإدارة' : 'Administration', ids: ['users', 'settings'] },
+  ];
+  const groupedMenu = navGroups
+    .map(g => ({ label: g.label, items: g.ids.map(id => filteredMenuItems.find(m => m.id === id)).filter(Boolean) as typeof filteredMenuItems }))
+    .filter(g => g.items.length > 0);
+  // Anything not placed in a group still appears, so new pages are never hidden
+  const placedIds = new Set(navGroups.flatMap(g => g.ids));
+  const ungrouped = filteredMenuItems.filter(m => !placedIds.has(m.id));
+  if (ungrouped.length > 0) groupedMenu.push({ label: isRtl ? 'أخرى' : 'More', items: ungrouped });
+
+  const initials = (user?.displayName || user?.username || '؟').trim().slice(0, 1).toUpperCase();
+  const logoImg = (cls: string) => (
+    <img
+      src="/logo.png"
+      alt="Rich Land"
+      className={cls}
+      onError={(e) => {
+        (e.target as HTMLImageElement).src = 'https://i.postimg.cc/1XRRDjGB/1643207840139.jpg';
+      }}
+    />
+  );
+
   return (
     <div className={cn(
       "min-h-screen flex transition-colors duration-300",
-      isDark ? "dark bg-black text-zinc-50" : "bg-zinc-100/70 text-zinc-900",
+      isDark ? "dark text-zinc-50" : "text-zinc-900",
       isRtl ? "font-sans text-right" : "font-sans text-left",
       !isDesktopMode && "flex-col"
     )} dir={isRtl ? 'rtl' : 'ltr'}>
-      
-      {/* Top Bar */}
-      {activeTab !== 'kpis' && (
-        <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 h-14 bg-white/90 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800 backdrop-blur-md">
-        
-        {/* Left Side Controls (Connection Status) */}
-        <div className="flex items-center gap-3 shrink-0 z-10">
-          <ConnectionStatus username={user?.displayName || user?.username} />
-          <div className="w-px h-6 bg-zinc-200 dark:bg-zinc-800 hidden sm:block" />
-        </div>
 
-        {/* Centered Branding */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center z-0 scale-95 sm:scale-100">
-          <div className="bg-white px-2.5 py-1 rounded-xl shadow-sm border border-zinc-200/50 flex items-center justify-center select-none">
-            <img 
-              src="/logo.png" 
-              alt="Rich Land" 
-              className="h-9 w-auto object-contain max-w-[200px] mix-blend-multiply"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = 'https://i.postimg.cc/1XRRDjGB/1643207840139.jpg';
-              }}
-            />
+      {/* Side rail (desktop): logo, grouped pages, signed-in user */}
+      {activeTab !== 'kpis' && isDesktopMode && (
+        <aside className="hidden lg:flex fixed top-0 bottom-0 start-0 z-40 w-60 flex-col bg-white dark:bg-zinc-900 border-e border-zinc-200 dark:border-zinc-800">
+          <div className="h-16 shrink-0 flex items-center justify-center px-4 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="rounded-xl dark:bg-white dark:px-2 dark:py-1 select-none">
+              {logoImg("h-10 w-auto object-contain max-w-[180px] mix-blend-multiply")}
+            </div>
+          </div>
+
+          <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5" aria-label={isRtl ? 'صفحات التطبيق' : 'App pages'}>
+            {groupedMenu.map((group) => (
+              <div key={group.label}>
+                <p className="px-3 mb-1.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-600">{group.label}</p>
+                <div className="space-y-0.5">
+                  {group.items.map((item) => {
+                    const active = activeTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => setActiveTab(item.id)}
+                        aria-current={active ? 'page' : undefined}
+                        className={cn(
+                          "relative w-full flex items-center gap-3 ps-3 pe-3 py-2 rounded-xl text-[13px] transition-colors text-start",
+                          active
+                            ? "bg-emerald-600/10 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300 font-bold"
+                            : "text-zinc-600 dark:text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 hover:text-zinc-900 dark:hover:text-zinc-200 font-medium"
+                        )}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="rail-indicator"
+                            className="absolute start-0 top-1.5 bottom-1.5 w-1 rounded-full bg-lime-500"
+                          />
+                        )}
+                        <item.icon size={17} className={cn("shrink-0", active ? "text-emerald-600 dark:text-emerald-300" : "")} />
+                        <span className="truncate">{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </nav>
+
+          {user && (
+            <div className="shrink-0 p-3 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center gap-3 p-2">
+                <div className="w-9 h-9 shrink-0 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+                  {initials}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[13px] font-bold truncate text-zinc-900 dark:text-zinc-50">{user.displayName || user.username}</p>
+                  {user.role && <p className="text-[11px] truncate text-zinc-500 dark:text-zinc-600">{user.role}</p>}
+                </div>
+                <button
+                  onClick={onLogout}
+                  title={isRtl ? 'تسجيل الخروج' : 'Log out'}
+                  aria-label={isRtl ? 'تسجيل الخروج' : 'Log out'}
+                  className="p-2 rounded-xl text-zinc-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
+                >
+                  <LogOut size={17} />
+                </button>
+              </div>
+            </div>
+          )}
+        </aside>
+      )}
+
+      {/* Top bar */}
+      {activeTab !== 'kpis' && (
+        <div className={cn(
+          "fixed top-0 end-0 start-0 z-50 flex items-center justify-between px-4 h-14 bg-white/90 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800 backdrop-blur-md",
+          isDesktopMode && "lg:start-60"
+        )}>
+
+          {/* Connection status */}
+          <div className="flex items-center gap-3 shrink-0 z-10">
+            <ConnectionStatus username={user?.displayName || user?.username} />
+          </div>
+
+          {/* Logo: only when there is no side rail */}
+          <div className={cn(
+            "absolute left-1/2 -translate-x-1/2 flex items-center justify-center z-0 scale-95 sm:scale-100",
+            isDesktopMode && "lg:hidden"
+          )}>
+            <div className="bg-white px-2.5 py-1 rounded-xl border border-zinc-200 flex items-center justify-center select-none">
+              {logoImg("h-9 w-auto object-contain max-w-[200px] mix-blend-multiply")}
+            </div>
+          </div>
+
+          {/* Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
+            <DisplayScaleWidget isRtl={isRtl} />
+
+            <button
+              onClick={() => setIsDark(!isDark)}
+              title={isDark ? (isRtl ? 'التبديل إلى الوضع النهاري' : 'Switch to light mode') : (isRtl ? 'التبديل إلى الوضع الليلي' : 'Switch to dark mode')}
+              aria-label={isDark ? (isRtl ? 'التبديل إلى الوضع النهاري' : 'Switch to light mode') : (isRtl ? 'التبديل إلى الوضع الليلي' : 'Switch to dark mode')}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-zinc-700 dark:text-zinc-300 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 transition-colors font-semibold text-xs cursor-pointer select-none active:scale-95"
+            >
+              {isDark ? (
+                <>
+                  <Sun size={16} className="text-amber-500" />
+                  <span className="hidden md:inline">{isRtl ? 'نهاري' : 'Light'}</span>
+                </>
+              ) : (
+                <>
+                  <Moon size={16} className="text-emerald-700" />
+                  <span className="hidden md:inline">{isRtl ? 'ليلي' : 'Dark'}</span>
+                </>
+              )}
+            </button>
+
+            <button
+              onClick={() => setIsDesktopMode(!isDesktopMode)}
+              title={isDesktopMode ? (isRtl ? 'وضع الهاتف' : 'Mobile mode') : (isRtl ? 'وضع الكمبيوتر' : 'Desktop mode')}
+              aria-label={isDesktopMode ? (isRtl ? 'وضع الهاتف' : 'Mobile mode') : (isRtl ? 'وضع الكمبيوتر' : 'Desktop mode')}
+              className="p-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors"
+            >
+              {isDesktopMode ? <Smartphone size={18} /> : <Monitor size={18} />}
+            </button>
+            {!isStandalone && (
+              <button
+                onClick={handleInstall}
+                title={isRtl ? 'تثبيت التطبيق على جهازك' : 'Install the app on your device'}
+                aria-label={isRtl ? 'تثبيت التطبيق' : 'Install the app'}
+                className="p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-400/10 text-emerald-700 dark:text-emerald-300 transition-colors flex items-center justify-center relative"
+              >
+                <Download size={18} />
+                <span className="absolute top-1.5 end-1.5 h-2 w-2 rounded-full bg-lime-500" />
+              </button>
+            )}
+            {user && (
+              <button
+                onClick={onLogout}
+                title={isRtl ? 'تسجيل الخروج' : 'Log out'}
+                aria-label={isRtl ? 'تسجيل الخروج' : 'Log out'}
+                className={cn(
+                  "p-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-500/10 text-red-600 dark:text-red-400 transition-colors",
+                  isDesktopMode && "lg:hidden"
+                )}
+              >
+                <LogOut size={18} />
+              </button>
+            )}
           </div>
         </div>
+      )}
 
-        {/* Right Side Controls (Theme Toggle / Mobile Mode / Logout) */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0 z-10">
-          {/* Display Dimensions & Zoom Scale Controls */}
-          <DisplayScaleWidget isRtl={isRtl} />
-
-          {/* Theme Toggle Button */}
-          <button
-            onClick={() => setIsDark(!isDark)}
-            title={isDark ? (lang === 'ar' ? 'التبديل إلى الوضع النهاري (Light Mode)' : 'Switch to Light Mode') : (lang === 'ar' ? 'التبديل إلى الوضع الليلي (Dark Mode)' : 'Switch to Dark Mode')}
-            aria-label="Toggle theme mode"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80 transition-all font-bold text-xs shadow-xs cursor-pointer select-none active:scale-95"
-          >
-            {isDark ? (
-              <>
-                <Sun size={16} className="text-amber-400 animate-pulse" />
-                <span className="hidden md:inline text-amber-300 font-extrabold">{lang === 'ar' ? 'نهاري' : 'Light'}</span>
-              </>
-            ) : (
-              <>
-                <Moon size={16} className="text-indigo-600" />
-                <span className="hidden md:inline text-zinc-800 font-extrabold">{lang === 'ar' ? 'ليلي' : 'Dark'}</span>
-              </>
-            )}
-          </button>
-
-          <button 
-            onClick={() => setIsDesktopMode(!isDesktopMode)}
-            title={isDesktopMode ? (lang === 'ar' ? 'وضع الهاتف' : 'Mobile Mode') : (lang === 'ar' ? 'وضع الكمبيوتر' : 'Desktop Mode')}
-            className="p-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors"
-          >
-            {isDesktopMode ? <Smartphone size={18} /> : <Monitor size={18} />}
-          </button>
-          {!isStandalone && (
-            <button
-              onClick={handleInstall}
-              title={lang === 'ar' ? 'تثبيت التطبيق على جهازك' : 'Install App on Your Device'}
-              className="p-2 rounded-xl hover:bg-emerald-50/60 dark:hover:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 transition-colors flex items-center justify-center relative group"
-            >
-              <Download size={18} className="animate-pulse" />
-              <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-emerald-500" />
-            </button>
-          )}
-          {user && (
-            <button
-              onClick={onLogout}
-              className="p-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/20 text-red-500 transition-colors"
-            >
-              <LogOut size={18} />
-            </button>
-          )}
-        </div>
-      </div>
-    )}
-
-      {/* Bottom Navigation (Always at bottom, Scrollable if it exceeds screen) */}
+      {/* Bottom navigation (phones and mobile mode) */}
       {activeTab !== 'kpis' && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 h-16 bg-white/95 dark:bg-zinc-900/95 border-t border-zinc-200 dark:border-zinc-800 backdrop-blur-md flex items-center overflow-x-auto scrollbar-none px-2 select-none">
+        <div className={cn(
+          "fixed bottom-0 start-0 end-0 z-50 h-16 bg-white/95 dark:bg-zinc-900/95 border-t border-zinc-200 dark:border-zinc-800 backdrop-blur-md flex items-center overflow-x-auto scrollbar-none px-2 select-none",
+          isDesktopMode && "lg:hidden"
+        )}>
           <div className="flex items-center gap-1 md:gap-2 min-w-max mx-auto">
             {filteredMenuItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
+                aria-current={activeTab === item.id ? 'page' : undefined}
                 className={cn(
-                  "relative flex flex-col items-center justify-center gap-0.5 px-2 py-1 rounded-lg transition-all duration-200 shrink-0",
-                  activeTab === item.id 
-                    ? "text-emerald-500 bg-emerald-500/5" 
-                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50"
+                  "relative flex flex-col items-center justify-center gap-0.5 px-2.5 py-1.5 rounded-xl transition-colors duration-200 shrink-0",
+                  activeTab === item.id
+                    ? "text-emerald-700 dark:text-emerald-300 bg-emerald-600/10 dark:bg-emerald-400/10"
+                    : "text-zinc-500 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
                 )}
               >
-                <item.icon size={16} className="md:w-4.5 md:h-4.5" />
-                <span className="text-[9px] md:text-xs font-bold whitespace-nowrap">{item.label}</span>
+                <item.icon size={17} />
+                <span className="text-[10px] md:text-xs font-semibold whitespace-nowrap">{item.label}</span>
                 {activeTab === item.id && (
-                  <motion.div 
+                  <motion.div
                     layoutId="bottom-nav-indicator"
-                    className="absolute -top-1 left-2 right-2 h-0.5 bg-emerald-500 rounded-full"
+                    className="absolute -top-1 left-3 right-3 h-1 bg-lime-500 rounded-full"
                   />
                 )}
               </button>
@@ -288,7 +390,7 @@ export default function Layout({
       <main className={cn(
         "flex-1 min-h-screen w-full transition-all duration-200",
         activeTab === 'kpis' ? "pt-0" : "pt-14",
-        activeTab !== 'kpis' && "pb-16"
+        activeTab !== 'kpis' && (isDesktopMode ? "pb-16 lg:pb-0 lg:ps-60" : "pb-16")
       )}>
         <div className={cn(
           widthMode === 'ultra' ? "max-w-[1850px] mx-auto w-full" :
@@ -302,15 +404,12 @@ export default function Layout({
             <motion.div 
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-4 p-3 px-4 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/5 border border-emerald-500/20 text-right flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold"
+              className="mb-4 p-3 px-4 rounded-2xl bg-emerald-600/8 dark:bg-emerald-400/8 border border-emerald-600/20 dark:border-emerald-400/20 text-right flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-semibold"
               dir="rtl"
             >
               <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-1.5 w-1.5 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
-                  </span>
+                  <span className="inline-flex rounded-full h-2 w-2 bg-lime-500" />
                   <span className="text-emerald-800 dark:text-emerald-400">
                     {isRtl 
                       ? "تنبيه: لتجربة أسرع وسلسلة والعمل بوضع عدم الاتصال، يرجى تثبيت التطبيق على جهازك."
@@ -328,9 +427,9 @@ export default function Layout({
               <div className="flex items-center gap-2 shrink-0">
                 <button 
                   onClick={handleInstall}
-                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl text-[10px] font-black shadow-md shadow-emerald-500/20 transition-all flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer"
                 >
-                  <Download size={11} className="animate-bounce" style={{ animationDuration: '3s' }} />
+                  <Download size={11} />
                   <span>{isRtl ? "تثبيت الآن" : "Install Now"}</span>
                 </button>
                 <button
@@ -404,7 +503,7 @@ export default function Layout({
           <button
             onClick={() => setShowFloatingMenu(!showFloatingMenu)}
             title={isRtl ? 'القائمة الرئيسية' : 'Main Menu'}
-            className="p-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer"
+            className="p-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl shadow-xl transition-all duration-300 active:scale-95 flex items-center justify-center cursor-pointer"
           >
             {showFloatingMenu ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -435,7 +534,7 @@ export default function Layout({
             <div className="space-y-6">
               <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-800">
                 <h4 className="font-bold mb-2 flex items-center gap-2">
-                  <Smartphone size={18} className="text-emerald-500" />
+                  <Smartphone size={18} className="text-emerald-600" />
                   {lang === 'ar' ? 'لمستخدمي آيفون (Safari)' : 'For iPhone Users (Safari)'}
                 </h4>
                 <ol className="text-sm text-zinc-600 dark:text-zinc-400 space-y-2 list-decimal list-inside">
@@ -460,7 +559,7 @@ export default function Layout({
 
             <button 
               onClick={() => setShowInstallModal(false)}
-              className="w-full mt-8 py-3 bg-emerald-500 text-white rounded-xl font-bold hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/20"
+              className="w-full mt-8 py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-colors"
             >
               {lang === 'ar' ? 'حسناً، فهمت' : 'Got it!'}
             </button>

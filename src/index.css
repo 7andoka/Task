@@ -1,91 +1,238 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;900&family=Tajawal:wght@300;400;500;700;900&family=Almarai:wght@300;400;700;800&family=Alexandria:wght@300;400;500;700;900&display=swap');
+/* Rich Land design system — "Soil to shelf"
+   Palette is drawn from the brand: logo teal + leaf lime, and the deep forest
+   green of the product photography. Shape language comes from the logo's leaf:
+   containers carry one sharp corner pair and one generous pair; controls stay tight. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;700;900&family=Tajawal:wght@300;400;500;700;900&family=Almarai:wght@300;400;700;800&family=Alexandria:wght@300;400;500;700;900&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  /* Type: Plex Arabic for data and body (clear numerals in tables), Readex Pro for headings */
+  --font-sans: "IBM Plex Sans Arabic", "Readex Pro", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", "Cairo", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand teal (logo) */
+  --color-emerald-50: #eef8f5;
+  --color-emerald-100: #d5eee8;
+  --color-emerald-200: #aedcd2;
+  --color-emerald-300: #7cc5b8;
+  --color-emerald-400: #4aab9b;
+  --color-emerald-500: #0b8174;
+  --color-emerald-600: #006b62;
+  --color-emerald-700: #00564f;
+  --color-emerald-800: #00443f;
+  --color-emerald-900: #00332f;
+  --color-emerald-950: #001f1c;
+
+  /* Secondary teal, a touch cooler so gradients have somewhere to go */
+  --color-teal-50: #eef7f8;
+  --color-teal-100: #d3ebee;
+  --color-teal-200: #a8d6dc;
+  --color-teal-300: #76bcc6;
+  --color-teal-400: #3fa0ae;
+  --color-teal-500: #0f8794;
+  --color-teal-600: #0a6f7b;
+  --color-teal-700: #0a5963;
+  --color-teal-800: #0b464e;
+  --color-teal-900: #0a363d;
+  --color-teal-950: #05222a;
+
+  /* Leaf lime (logo highlight) */
+  --color-lime-300: #cfe38a;
+  --color-lime-400: #b9d65a;
+  --color-lime-500: #a4c639;
+  --color-lime-600: #86a22b;
+  --color-lime-700: #687f22;
+
+  /* Category and status hues, pulled toward the brand so charts feel like one family */
+  --color-amber-400: #e6b043;
+  --color-amber-500: #d9971a;
+  --color-amber-600: #9f650a;
+  --color-amber-700: #80540a;
+  --color-blue-400: #5ea3c9;
+  --color-blue-500: #2f86b5;
+  --color-blue-600: #276f97;
+  --color-blue-700: #1f5b7c;
+  --color-purple-400: #a98bc4;
+  --color-purple-500: #8d68ad;
+  --color-purple-600: #765394;
+  --color-purple-700: #5f4278;
+  --color-red-500: #d94a3d;
+  --color-red-600: #bb372c;
+
+  /* Neutrals: forest-tinted. Same keys the app already uses (zinc and slate). */
+  --color-zinc-50: #f3f7f4;
+  --color-zinc-100: #e8efeb;
+  --color-zinc-200: #d6e1dc;
+  --color-zinc-300: #b7c8c0;
+  --color-zinc-400: #8aa196;
+  --color-zinc-500: #5a7066;
+  --color-zinc-600: #485f55;
+  --color-zinc-700: #34463e;
+  --color-zinc-800: #223029;
+  --color-zinc-900: #151f1b;
+  --color-zinc-950: #0a120f;
+  --color-slate-50: #f3f7f4;
+  --color-slate-100: #e8efeb;
+  --color-slate-200: #d6e1dc;
+  --color-slate-300: #b7c8c0;
+  --color-slate-400: #8aa196;
+  --color-slate-500: #5a7066;
+  --color-slate-600: #485f55;
+  --color-slate-700: #34463e;
+  --color-slate-800: #223029;
+  --color-slate-900: #151f1b;
+  --color-slate-950: #0a120f;
+
+  /* Shape: tight controls, leaf-cut containers (sharp corner pair + generous pair) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 4px 22px 4px 22px;
+  --radius-3xl: 6px 32px 6px 32px;
+
+  /* Forest-tinted shadows instead of neutral grey */
+  --shadow-2xs: 0 1px 0 rgb(8 48 38 / 0.05);
+  --shadow-xs: 0 1px 2px rgb(8 48 38 / 0.07);
+  --shadow-sm: 0 1px 2px rgb(8 48 38 / 0.06), 0 2px 8px -2px rgb(8 48 38 / 0.09);
+  --shadow-md: 0 2px 4px rgb(8 48 38 / 0.05), 0 8px 18px -6px rgb(8 48 38 / 0.16);
+  --shadow-lg: 0 4px 8px rgb(8 48 38 / 0.05), 0 16px 32px -10px rgb(8 48 38 / 0.2);
+  --shadow-xl: 0 6px 12px rgb(8 48 38 / 0.06), 0 24px 44px -14px rgb(8 48 38 / 0.26);
+  --shadow-2xl: 0 32px 64px -16px rgb(8 48 38 / 0.38);
+}
+
 @layer base {
   :root {
-    /* Brand Colors */
-    --color-emerald-50: #f0fdf4;
-    --color-emerald-100: #dcfce7;
-    --color-emerald-200: #bbf7d0;
-    --color-emerald-300: #86efac;
-    --color-emerald-400: #4ade80;
-    --color-emerald-500: #006B62; /* Logo Dark Teal */
-    --color-lime-500: #A4C639; /* Logo Light Green */
-    --color-emerald-600: #005a4d;
-    --color-emerald-700: #004d42;
-    --color-emerald-800: #003f36;
-    --color-emerald-900: #00322b;
-    --color-emerald-950: #001f1b;
-
-    /* Theme Tokens - Light Mode */
-    --theme-bg: #f8fafc;
+    /* Theme tokens: light ("pale celadon" page, white cards) */
+    --theme-bg: #eef3f0;
     --theme-surface: #ffffff;
     --theme-card: #ffffff;
-    --theme-card-subtle: #f1f5f9;
-    --theme-text-primary: #09090b;
-    --theme-text-secondary: #52525b;
-    --theme-text-muted: #71717a;
-    --theme-border: #e4e4e7;
-    --theme-border-subtle: #f4f4f5;
+    --theme-card-subtle: #f3f7f4;
+    --theme-text-primary: #0a120f;
+    --theme-text-secondary: #485f55;
+    --theme-text-muted: #5a7066;
+    --theme-border: #d6e1dc;
+    --theme-border-subtle: #e8efeb;
     --theme-input-bg: #ffffff;
-    --theme-input-border: #d4d4d8;
-    --theme-hover: #f4f4f5;
-    --theme-active: #e4e4e7;
-    --theme-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    --theme-input-border: #b7c8c0;
+    --theme-hover: #e8efeb;
+    --theme-active: #d6e1dc;
+    --theme-shadow: 0 1px 2px rgb(8 48 38 / 0.06), 0 2px 8px -2px rgb(8 48 38 / 0.09);
+    --brand-leaf: #a4c639;
+    --brand-teal: #006b62;
   }
 
   .dark {
-    /* Pure black background */
-    --color-zinc-950: #000000;
-    /* Dark gray for cards to stand out from black background */
-    --color-zinc-900: #121212;
-    /* Lighter borders so they are clearly visible */
-    --color-zinc-800: #27272a;
-    --color-zinc-700: #3f3f46;
-    
-    /* Brighter text colors to contrast with black */
-    --color-zinc-600: #a1a1aa;
-    --color-zinc-500: #d4d4d8;
-    --color-zinc-400: #e4e4e7;
-    --color-zinc-300: #f4f4f5;
-    --color-zinc-200: #fafafa;
+    /* Dark mode: bottle-green, not black. Same inverted neutral scale the app already relies on. */
+    --color-zinc-950: #081a15;
+    --color-zinc-900: #0f2820;
+    --color-zinc-800: #1d3f34;
+    --color-zinc-700: #2f5a4c;
+    --color-zinc-600: #9db9ad;
+    --color-zinc-500: #cadcd3;
+    --color-zinc-400: #dce9e2;
+    --color-zinc-300: #eaf2ee;
+    --color-zinc-200: #f4f9f6;
     --color-zinc-100: #ffffff;
     --color-zinc-50: #ffffff;
+    --color-slate-950: #081a15;
+    --color-slate-900: #0f2820;
+    --color-slate-800: #1d3f34;
+    --color-slate-700: #2f5a4c;
+    --color-slate-600: #9db9ad;
+    --color-slate-500: #cadcd3;
+    --color-slate-400: #dce9e2;
+    --color-slate-300: #eaf2ee;
+    --color-slate-200: #f4f9f6;
+    --color-slate-100: #ffffff;
+    --color-slate-50: #ffffff;
 
-    /* Theme Tokens - Dark Mode */
-    --theme-bg: #000000;
-    --theme-surface: #121212;
-    --theme-card: #121212;
-    --theme-card-subtle: #18181b;
+    --theme-bg: #081a15;
+    --theme-surface: #0f2820;
+    --theme-card: #0f2820;
+    --theme-card-subtle: #14332a;
     --theme-text-primary: #ffffff;
-    --theme-text-secondary: #d4d4d8;
-    --theme-text-muted: #a1a1aa;
-    --theme-border: #27272a;
-    --theme-border-subtle: #18181b;
-    --theme-input-bg: #18181b;
-    --theme-input-border: #3f3f46;
-    --theme-hover: #27272a;
-    --theme-active: #3f3f46;
-    --theme-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+    --theme-text-secondary: #cadcd3;
+    --theme-text-muted: #9db9ad;
+    --theme-border: #1d3f34;
+    --theme-border-subtle: #14332a;
+    --theme-input-bg: #14332a;
+    --theme-input-border: #2f5a4c;
+    --theme-hover: #1d3f34;
+    --theme-active: #2f5a4c;
+    --theme-shadow: 0 4px 10px -2px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  }
+
+  html {
+    background-color: var(--theme-bg);
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     background-color: var(--theme-bg);
     color: var(--theme-text-primary);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings use the display face; Arabic is never letter-spaced so joins stay intact */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  /* Numbers line up in tables */
+  table, td, th {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand-leaf) 45%, transparent);
+    color: inherit;
+  }
+
+  /* Keyboard focus: leaf-lime ring on interactive elements (inputs keep their own focus ring) */
+  :where(button, a, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--brand-leaf);
+    outline-offset: 2px;
+  }
+
+  /* Slim, quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--theme-text-muted) 45%, transparent) transparent;
+  }
+}
+
+/* Leaf-cut for the arbitrary radii some screens use, so every panel shares one shape language */
+.rounded-\[32px\], .rounded-\[28px\], .rounded-\[2rem\] {
+  border-radius: 6px 32px 6px 32px;
+}
+.rounded-\[24px\], .rounded-\[20px\] {
+  border-radius: 4px 22px 4px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 /* TV Presentation Mode overrides for high WCAG compliance and outstanding readability on displays */
 .tv-dark-override {
-  background-color: #09090b !important; /* bg-zinc-950 */
+  background-color: #061310 !important; /* bg-zinc-950 */
 }
 
 /* Document container override */
 .tv-dark-override-card {
-  background-color: #121212 !important; /* dark slate card */
-  color: #f4f4f5 !important;
-  border-color: #27272a !important;
+  background-color: #0f2820 !important; /* dark slate card */
+  color: #eaf2ee !important;
+  border-color: #1d3f34 !important;
 }
 
 /* Heading color adaptations */
@@ -97,20 +244,20 @@
 
 /* Sub-cards and table sections */
 .tv-dark-override-card .bg-white {
-  background-color: #1c1c1e !important;
-  color: #e4e4e7 !important;
-  border-color: #2c2c2e !important;
+  background-color: #14332a !important;
+  color: #d6e1dc !important;
+  border-color: #244a3d !important;
 }
 
 .tv-dark-override-card .bg-zinc-50 {
-  background-color: #121212 !important;
-  color: #e4e4e7 !important;
-  border-color: #2c2c2e !important;
+  background-color: #0f2820 !important;
+  color: #d6e1dc !important;
+  border-color: #244a3d !important;
 }
 
 .tv-dark-override-card .border-zinc-200,
 .tv-dark-override-card .border-zinc-300 {
-  border-color: #2c2c2e !important;
+  border-color: #244a3d !important;
 }
 
 /* Text selections */
@@ -118,65 +265,65 @@
 .tv-dark-override-card .text-zinc-900,
 .tv-dark-override-card .text-zinc-800,
 .tv-dark-override-card .text-zinc-700 {
-  color: #f4f4f5 !important;
+  color: #eaf2ee !important;
 }
 
 /* Rows hover effects */
 .tv-dark-override-card tr:hover,
 .tv-dark-override-card .hover\:bg-zinc-50:hover {
-  background-color: #2c2c2e !important;
+  background-color: #244a3d !important;
 }
 
 /* Recharts overrides */
 .tv-dark-override-card .recharts-cartesian-grid-horizontal line,
 .tv-dark-override-card .recharts-cartesian-grid-vertical line {
-  stroke: #2c2c2e !important;
+  stroke: #244a3d !important;
 }
 
 .tv-dark-override-card .recharts-text {
-  fill: #a1a1aa !important;
+  fill: #9db9ad !important;
 }
 
 .tv-dark-override-card .recharts-tooltip-cursor {
-  stroke: #2c2c2e !important;
+  stroke: #244a3d !important;
 }
 
 /* Day/Light Presentation Mode overrides for perfect WCAG contrast and readability in daytime mode */
 .daytime-light-override-card {
   background-color: #ffffff !important;
-  color: #09090b !important;
-  border-color: #e4e4e7 !important;
+  color: #061310 !important;
+  border-color: #d6e1dc !important;
 }
 
 /* Ensure recharts layout text elements are crisp black */
 .daytime-light-override-card .recharts-text {
-  fill: #09090b !important;
+  fill: #061310 !important;
 }
 
 /* Override any dark-mode text classes that leak due to layout level '.dark' wrappers */
 .daytime-light-override-card .dark\:text-zinc-100 {
-  color: #09090b !important;
+  color: #061310 !important;
 }
 .daytime-light-override-card .dark\:text-zinc-200 {
-  color: #18181b !important;
+  color: #151f1b !important;
 }
 .daytime-light-override-card .dark\:text-zinc-300 {
-  color: #27272a !important;
+  color: #1d3f34 !important;
 }
 .daytime-light-override-card .dark\:text-zinc-400 {
-  color: #52525b !important;
+  color: #485f55 !important;
 }
 .daytime-light-override-card .dark\:text-zinc-500 {
-  color: #71717a !important;
+  color: #647d72 !important;
 }
 .daytime-light-override-card .dark\:text-zinc-150 {
-  color: #09090b !important;
+  color: #061310 !important;
 }
 .daytime-light-override-card .dark\:text-emerald-400 {
-  color: #115e59 !important;
+  color: #00564f !important;
 }
 .daytime-light-override-card .dark\:text-teal-400 {
-  color: #0d5f54 !important;
+  color: #006b62 !important;
 }
 .daytime-light-override-card .dark\:text-amber-400 {
   color: #b45309 !important;

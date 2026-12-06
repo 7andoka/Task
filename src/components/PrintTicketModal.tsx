@@ -168,7 +168,7 @@ export const PrintTicketModal: React.FC<PrintTicketModalProps> = ({
       <div className="grid grid-cols-4 gap-x-3 gap-y-1.5 text-[11.5px] bg-teal-50/50 p-2 rounded-lg border-2 border-teal-600/30 relative z-10">
         <div>
           <span className="text-slate-700 font-black block text-[10px] mb-0.5">رقم السيارة:</span>
-          <strong className="text-black font-black text-[15px] bg-[#F59E0B]/30 px-2 py-0.5 rounded border-2 border-[#F59E0B] inline-block font-mono">
+          <strong className="text-black font-black text-[15px] bg-[#d9971a]/30 px-2 py-0.5 rounded border-2 border-[#d9971a] inline-block font-mono">
             {operation.vehicleNo}
           </strong>
         </div>
@@ -479,9 +479,9 @@ export const PrintTicketModal: React.FC<PrintTicketModalProps> = ({
         <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
           
           {/* Modal Header */}
-          <div className="bg-[#0F766E] text-white px-6 py-4 flex items-center justify-between border-b border-[#F59E0B]/30 no-print">
+          <div className="bg-[#0F766E] text-white px-6 py-4 flex items-center justify-between border-b border-[#d9971a]/30 no-print">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-[#F59E0B] text-slate-950 rounded-xl flex items-center justify-center shadow-md">
+              <div className="w-10 h-10 bg-[#d9971a] text-slate-950 rounded-xl flex items-center justify-center shadow-md">
                 <Printer className="w-6 h-6" />
               </div>
               <div>
@@ -535,7 +535,7 @@ export const PrintTicketModal: React.FC<PrintTicketModalProps> = ({
 
               <button
                 onClick={handlePrint}
-                className="px-5 py-2 bg-[#F59E0B] hover:bg-amber-600 text-slate-950 font-black text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer active:scale-95"
+                className="px-5 py-2 bg-[#d9971a] hover:bg-amber-600 text-slate-950 font-black text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer active:scale-95"
               >
                 <Printer className="w-4 h-4" />
                 <span>{pageCount === 1 ? 'طباعة الورقة (نسختان)' : 'طباعة الورقتين (4 نسخ)'}</span>

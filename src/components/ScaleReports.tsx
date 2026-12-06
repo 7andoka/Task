@@ -810,7 +810,7 @@ export default function ScaleReports({ lang, user }: ScaleReportsProps) {
           </button>
           <button
             onClick={exportToExcel}
-            className="px-3 py-1.5 bg-[#F59E0B] hover:bg-amber-600 text-slate-950 rounded-xl font-black text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer active:scale-95"
+            className="px-3 py-1.5 bg-[#d9971a] hover:bg-amber-600 text-slate-950 rounded-xl font-black text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer active:scale-95"
           >
             <FileSpreadsheet size={13} />
             <span>{isRtl ? 'تصدير إكسل' : 'Excel'}</span>

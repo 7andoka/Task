@@ -403,23 +403,23 @@ export const getFreshVarietyName = (v: string, isRtl: boolean) => {
 };
 
 export const VARIETY_COLORS: Record<string, string> = {
-  Manzanilla: '#f59e0b', // Amber
-  Picual: '#10b981',    // Emerald
-  Akas: '#8b5cf6',      // Violet
-  Azizi: '#06b6d4',     // Cyan
-  Kobrosi: '#3b82f6',   // Blue
-  Kalamata: '#6366f1',  // Indigo
+  Manzanilla: '#d9971a', // Amber
+  Picual: '#14958a',    // Emerald
+  Akas: '#8d68ad',      // Violet
+  Azizi: '#2a9db0',     // Cyan
+  Kobrosi: '#2f86b5',   // Blue
+  Kalamata: '#5d78b8',  // Indigo
   Dolsy: '#f43f5e',     // Rose
   'Nour Sabah': '#0d9488', // Teal
-  Pepper: '#ef4444',    // Red
+  Pepper: '#d94a3d',    // Red
   Other: '#64748b'       // Slate
 };
 
 // Color palette for charts
 const CHART_COLORS = [
-  '#10b981', '#06b6d4', '#f59e0b', '#8b5cf6', 
-  '#ec4899', '#3b82f6', '#14b8a6', '#f97316', 
-  '#6366f1', '#84cc16', '#eab308', '#0ea5e9'
+  '#14958a', '#2a9db0', '#d9971a', '#8d68ad', 
+  '#c2557f', '#2f86b5', '#2aa595', '#e0782b', 
+  '#5d78b8', '#a4c639', '#eab308', '#0ea5e9'
 ];
 
 interface MultiSelectProps {
@@ -2796,7 +2796,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
       total += r.quantityKg;
     });
 
-    const colors = ['#06b6d4', '#f59e0b', '#10b981', '#8b5cf6', '#3b82f6', '#ec4899'];
+    const colors = ['#2a9db0', '#d9971a', '#14958a', '#8d68ad', '#2f86b5', '#c2557f'];
     return Array.from(map.entries())
       .map(([id, value], idx) => ({
         id,
@@ -2952,7 +2952,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
           unit: r.unit || 'كيلو',
           variety: v,
           varietyName: getFreshVarietyName(v, isRtl),
-          varietyColor: VARIETY_COLORS[v] || '#10b981',
+          varietyColor: VARIETY_COLORS[v] || '#14958a',
           totalKg: 0,
           totalTons: 0,
           count: 0,
@@ -3207,7 +3207,7 @@ export default function FreshSupply({ lang, user }: FreshSupplyProps) {
         tons: parseFloat(data.tons.toFixed(2)),
         kg: data.kg,
         percent: parseFloat(((data.tons / totalTons) * 100).toFixed(1)),
-        color: VARIETY_COLORS[variety] || '#10b981',
+        color: VARIETY_COLORS[variety] || '#14958a',
         count: data.count
       }))
       .sort((a, b) => b.tons - a.tons);

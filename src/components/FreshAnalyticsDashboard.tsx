@@ -47,7 +47,7 @@ interface FreshAnalyticsDashboardProps {
   onFilterBySupplier: (supplierName: string) => void;
 }
 
-const PALETTE = ['#10b981', '#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#3b82f6', '#14b8a6', '#f97316'];
+const PALETTE = ['#14958a', '#8d68ad', '#2a9db0', '#d9971a', '#c2557f', '#2f86b5', '#2aa595', '#e0782b'];
 
 export const FreshAnalyticsDashboard: React.FC<FreshAnalyticsDashboardProps> = ({
   items,
@@ -117,8 +117,8 @@ export const FreshAnalyticsDashboard: React.FC<FreshAnalyticsDashboardProps> = (
 
   // Storage comparison data
   const storageData = useMemo(() => [
-    { name: isRtl ? 'براميل (Barrels)' : 'Barrels', tons: parseFloat(barrelTons.toFixed(2)), color: '#06b6d4' },
-    { name: isRtl ? 'تانكات (Tanks)' : 'Tanks', tons: parseFloat(tankTons.toFixed(2)), color: '#10b981' }
+    { name: isRtl ? 'براميل (Barrels)' : 'Barrels', tons: parseFloat(barrelTons.toFixed(2)), color: '#2a9db0' },
+    { name: isRtl ? 'تانكات (Tanks)' : 'Tanks', tons: parseFloat(tankTons.toFixed(2)), color: '#14958a' }
   ], [barrelTons, tankTons, isRtl]);
 
   // Top 8 Items for Bar
@@ -259,7 +259,7 @@ export const FreshAnalyticsDashboard: React.FC<FreshAnalyticsDashboardProps> = (
                   labelFormatter={(lbl, p) => p?.[0]?.payload?.fullName || lbl}
                   contentStyle={{ backgroundColor: '#18181b', borderRadius: '12px', border: 'none', color: '#fff', fontSize: '11px' }}
                 />
-                <Bar dataKey="tons" fill="#10b981" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="tons" fill="#14958a" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -297,7 +297,7 @@ export const FreshAnalyticsDashboard: React.FC<FreshAnalyticsDashboardProps> = (
                   labelFormatter={(lbl, p) => p?.[0]?.payload?.fullName || lbl}
                   contentStyle={{ backgroundColor: '#18181b', borderRadius: '12px', border: 'none', color: '#fff', fontSize: '11px' }}
                 />
-                <Bar dataKey="tons" fill="#8b5cf6" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="tons" fill="#8d68ad" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
