@@ -1,27 +1,9 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, Suspense, lazy } from 'react';
 import { db } from './firebase';
 import { collection, onSnapshot, query } from 'firebase/firestore';
 import { COLLECTIONS } from './constants';
 import Auth from './components/Auth';
 import Layout from './components/Layout';
-import Dashboard from './components/Dashboard';
-import TaskList from './components/TaskList';
-import UserManagement from './components/UserManagement';
-import Team from './components/Team';
-import Settings from './components/Settings';
-import SupplyTracking from './components/SupplyTracking';
-import ColdStorage from './components/ColdStorage';
-import RawMaterial from './components/RawMaterial';
-import ThirdPartyProcessing from './components/ThirdPartyProcessing';
-import OliveStock from './components/OliveStock';
-import FinishedSemiFinishedInventory from './components/FinishedSemiFinishedInventory';
-import RawMaterialsInventory from './components/RawMaterialsInventory';
-import ScaleReports from './components/ScaleReports';
-import FreshSupply from './components/FreshSupply';
-import PurchaseOrders from './components/PurchaseOrders';
-import SalesOrders from './components/SalesOrders';
-import SampleRequestManagement from './components/SampleRequestManagement';
-import Barrels from './components/Barrels';
 import OfflineScreen from './components/OfflineScreen';
 import ForcePasswordChange from './components/ForcePasswordChange';
 import { Language, UserProfile, Task } from './types';
@@ -30,6 +12,35 @@ import { translations } from './i18n';
 import { Toaster, toast } from 'sonner';
 import { notifyUser } from './services/notificationService';
 import { useTheme } from './contexts/ThemeContext';
+
+// Code-split / Lazy load tab components for fast navigation and smaller initial bundles
+const Dashboard = lazy(() => import('./components/Dashboard'));
+const TaskList = lazy(() => import('./components/TaskList'));
+const UserManagement = lazy(() => import('./components/UserManagement'));
+const Team = lazy(() => import('./components/Team'));
+const Settings = lazy(() => import('./components/Settings'));
+const SupplyTracking = lazy(() => import('./components/SupplyTracking'));
+const ColdStorage = lazy(() => import('./components/ColdStorage'));
+const RawMaterial = lazy(() => import('./components/RawMaterial'));
+const ThirdPartyProcessing = lazy(() => import('./components/ThirdPartyProcessing'));
+const OliveStock = lazy(() => import('./components/OliveStock'));
+const FinishedSemiFinishedInventory = lazy(() => import('./components/FinishedSemiFinishedInventory'));
+const RawMaterialsInventory = lazy(() => import('./components/RawMaterialsInventory'));
+const ScaleReports = lazy(() => import('./components/ScaleReports'));
+const FreshSupply = lazy(() => import('./components/FreshSupply'));
+const PurchaseOrders = lazy(() => import('./components/PurchaseOrders'));
+const SalesOrders = lazy(() => import('./components/SalesOrders'));
+const SampleRequestManagement = lazy(() => import('./components/SampleRequestManagement'));
+const Barrels = lazy(() => import('./components/Barrels'));
+
+function TabLoadingFallback() {
+  return (
+    <div className="w-full min-h-[400px] flex flex-col items-center justify-center p-12">
+      <div className="w-10 h-10 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin mb-3" />
+      <span className="text-xs font-semibold text-zinc-400">جاري تحميل الصفحة...</span>
+    </div>
+  );
+}
 
 export default function App() {
   const { isDark, setTheme, toggleTheme } = useTheme();
@@ -276,7 +287,7 @@ export default function App() {
       unsubTasks();
       unsubUsers();
     };
-  }, [user]);
+  }, [user?.uid]);
 
   // Ensure activeTab is always permitted for the logged-in user
   useEffect(() => {
@@ -330,17 +341,6 @@ export default function App() {
       subIds.has(t.assigneeId)
     );
   }, [user, allTasks, subordinates]);
-
-  // Keep user state in sync with allUsers
-  useEffect(() => {
-    if (!user || allUsers.length === 0) return;
-    const updatedUser = allUsers.find(u => u.uid === user.uid);
-    if (updatedUser && (updatedUser.displayName !== user.displayName || 
-        JSON.stringify(updatedUser.roles) !== JSON.stringify(user.roles) ||
-        updatedUser.role !== user.role)) {
-      setUser(updatedUser);
-    }
-  }, [allUsers, user]);
 
   // Track task changes for notifications
   useEffect(() => {
@@ -511,45 +511,51 @@ export default function App() {
       return null;
     }
 
-    switch (activeTab) {
-      case 'scaleReports':
-        return <ScaleReports lang={lang} user={user} />;
-      case 'supplyTracking':
-        return <SupplyTracking lang={lang} user={user} allUsers={allUsers} />;
-      case 'barrels':
-        return <Barrels lang={lang} user={user} />;
-      case 'freshSupply':
-        return <FreshSupply lang={lang} user={user} />;
-      case 'purchaseOrders':
-        return <PurchaseOrders lang={lang} user={user} />;
-      case 'salesOrders':
-        return <SalesOrders lang={lang} user={user} />;
-      case 'sampleRequests':
-        return <SampleRequestManagement lang={lang} user={user} />;
-      case 'rawMaterialsInventory':
-        return <RawMaterialsInventory lang={lang} />;
-      case 'coldStorage':
-        return <ColdStorage lang={lang} user={user} />;
-      case 'rawMaterial':
-        return <RawMaterial lang={lang} user={user} />;
-      case 'thirdPartyProcessing':
-        return <ThirdPartyProcessing lang={lang} user={user} />;
-      case 'oliveStock':
-        return <OliveStock lang={lang} user={user} />;
-      case 'finishedSemiFinished':
-      case 'finishedProduct':
-        return <FinishedSemiFinishedInventory lang={lang} user={user} />;
-      case 'tasks':
-        return <TaskList lang={lang} user={user} tasks={tasks} subordinates={subordinates} allUsers={allUsers} />;
-      case 'team':
-        return <Team lang={lang} users={subordinates} tasks={tasks} />;
-      case 'users':
-        return <UserManagement lang={lang} users={allUsers} setUsers={setAllUsers} />;
-      case 'settings':
-        return <Settings lang={lang} user={user} setUser={setUser} />;
-      default:
-        return null;
-    }
+    return (
+      <Suspense fallback={<TabLoadingFallback />}>
+        {(() => {
+          switch (activeTab) {
+            case 'scaleReports':
+              return <ScaleReports lang={lang} user={user} />;
+            case 'supplyTracking':
+              return <SupplyTracking lang={lang} user={user} allUsers={allUsers} />;
+            case 'barrels':
+              return <Barrels lang={lang} user={user} />;
+            case 'freshSupply':
+              return <FreshSupply lang={lang} user={user} />;
+            case 'purchaseOrders':
+              return <PurchaseOrders lang={lang} user={user} />;
+            case 'salesOrders':
+              return <SalesOrders lang={lang} user={user} />;
+            case 'sampleRequests':
+              return <SampleRequestManagement lang={lang} user={user} />;
+            case 'rawMaterialsInventory':
+              return <RawMaterialsInventory lang={lang} />;
+            case 'coldStorage':
+              return <ColdStorage lang={lang} user={user} />;
+            case 'rawMaterial':
+              return <RawMaterial lang={lang} user={user} />;
+            case 'thirdPartyProcessing':
+              return <ThirdPartyProcessing lang={lang} user={user} />;
+            case 'oliveStock':
+              return <OliveStock lang={lang} user={user} />;
+            case 'finishedSemiFinished':
+            case 'finishedProduct':
+              return <FinishedSemiFinishedInventory lang={lang} user={user} />;
+            case 'tasks':
+              return <TaskList lang={lang} user={user} tasks={tasks} subordinates={subordinates} allUsers={allUsers} />;
+            case 'team':
+              return <Team lang={lang} users={subordinates} tasks={tasks} />;
+            case 'users':
+              return <UserManagement lang={lang} users={allUsers} setUsers={setAllUsers} />;
+            case 'settings':
+              return <Settings lang={lang} user={user} setUser={setUser} />;
+            default:
+              return null;
+          }
+        })()}
+      </Suspense>
+    );
   };
 
   return (
