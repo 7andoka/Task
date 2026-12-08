@@ -31,7 +31,8 @@ import {
   Boxes,
   ShoppingCart,
   Cylinder,
-  FlaskConical
+  FlaskConical,
+  Workflow
 } from 'lucide-react';
 import { translations } from '../i18n';
 import { Language, UserProfile } from '../types';
@@ -130,6 +131,7 @@ export default function Layout({
     { id: 'purchaseOrders', label: t.purchaseOrders, icon: FileText },
     { id: 'salesOrders', label: t.salesOrders, icon: ShoppingCart },
     { id: 'sampleRequests', label: t.sampleRequests, icon: FlaskConical },
+    { id: 'mrp', label: t.mrp, icon: Workflow },
     { id: 'rawMaterialsInventory', label: t.rawMaterialsInventory, icon: Layers },
     { id: 'coldStorage', label: t.coldStorage, icon: Snowflake },
     { id: 'rawMaterial', label: t.rawMaterial, icon: Package },
@@ -173,6 +175,7 @@ export default function Layout({
     { label: isRtl ? 'العمليات اليومية' : 'Daily operations', ids: ['scaleReports', 'supplyTracking', 'barrels', 'freshSupply', 'coldStorage'] },
     { label: isRtl ? 'الطلبات' : 'Orders', ids: ['purchaseOrders', 'salesOrders', 'sampleRequests'] },
     { label: isRtl ? 'المخزون والتصنيع' : 'Stock and processing', ids: ['rawMaterialsInventory', 'rawMaterial', 'oliveStock', 'finishedSemiFinished', 'thirdPartyProcessing'] },
+    { label: isRtl ? 'التخطيط' : 'Planning', ids: ['mrp'] },
     { label: isRtl ? 'العمل' : 'Work', ids: ['tasks', 'team'] },
     { label: isRtl ? 'الإدارة' : 'Administration', ids: ['users', 'settings'] },
   ];

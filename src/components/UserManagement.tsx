@@ -84,6 +84,7 @@ export default function UserManagement({ lang, users, setUsers }: UserManagement
     { id: 'purchaseOrders', label: t.purchaseOrders },
     { id: 'salesOrders', label: t.salesOrders },
     { id: 'sampleRequests', label: lang === 'ar' ? 'إدارة طلبات العينات' : 'Sample Requests Management' },
+    { id: 'mrp', label: lang === 'ar' ? 'تخطيط احتياجات المواد (MRP)' : 'MRP Planning' },
     { id: 'rawMaterialsInventory', label: t.rawMaterialsInventory },
     { id: 'coldStorage', label: t.coldStorage },
     { id: 'rawMaterial', label: t.rawMaterial },

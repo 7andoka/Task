@@ -33,6 +33,7 @@ const screenLoaders = {
   SalesOrders: () => import('./components/SalesOrders'),
   SampleRequestManagement: () => import('./components/SampleRequestManagement'),
   Barrels: () => import('./components/Barrels'),
+  Mrp: () => import('./mrp/MrpModule'),
 };
 const Dashboard = lazy(screenLoaders.Dashboard);
 const TaskList = lazy(screenLoaders.TaskList);
@@ -52,6 +53,7 @@ const PurchaseOrders = lazy(screenLoaders.PurchaseOrders);
 const SalesOrders = lazy(screenLoaders.SalesOrders);
 const SampleRequestManagement = lazy(screenLoaders.SampleRequestManagement);
 const Barrels = lazy(screenLoaders.Barrels);
+const Mrp = lazy(screenLoaders.Mrp);
 
 export default function App() {
   const { isDark, setTheme, toggleTheme } = useTheme();
@@ -77,6 +79,7 @@ export default function App() {
       { id: 'purchaseOrders' },
       { id: 'salesOrders' },
       { id: 'sampleRequests' },
+      { id: 'mrp' },
       { id: 'rawMaterialsInventory' },
       { id: 'coldStorage' },
       { id: 'rawMaterial' },
@@ -553,6 +556,8 @@ export default function App() {
         return <SalesOrders lang={lang} user={user} />;
       case 'sampleRequests':
         return <SampleRequestManagement lang={lang} user={user} />;
+      case 'mrp':
+        return <Mrp lang={lang} user={user} />;
       case 'rawMaterialsInventory':
         return <RawMaterialsInventory lang={lang} />;
       case 'coldStorage':

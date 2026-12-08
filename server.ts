@@ -1,11 +1,12 @@
 import express from "express";
 import path from "path";
+import mrpPlanHandler from "./api/mrp-plan";
 
 async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json());
+  app.use(express.json({ limit: "10mb" }));
 
   // CORS and pre-flight options middleware
   app.use((req, res, next) => {
@@ -22,6 +23,10 @@ async function startServer() {
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok" });
   });
+
+  // MRP planning engine: same handler Vercel serves at /api/mrp-plan
+  app.get("/api/mrp-plan", (req, res) => mrpPlanHandler(req, res));
+  app.post("/api/mrp-plan", (req, res) => mrpPlanHandler(req, res));
 
   app.get("/api/stock-data", async (req, res) => {
     try {
