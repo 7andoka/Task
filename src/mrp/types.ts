@@ -190,6 +190,8 @@ export interface MrpSettings {
   defaultLine?: string;
   /** Days a stock transfer takes between warehouses; used by the transfer proposals. */
   transferLeadTimeDays?: number;
+  /** Editable list of production lines the planning step offers. Seeded with three lines. */
+  productionLines?: string[];
   updatedAt?: string;
   updatedBy?: string;
 }
@@ -665,6 +667,25 @@ export interface SimulationRecord {
 
 export type IssueRequestStatus = 'open' | 'partial' | 'completed' | 'cancelled';
 
+export type ShiftCode = 'morning' | 'evening' | 'night';
+
+/** What planning decided for an order: which day it runs, on which line, on which shift. */
+export interface ProductionPlan {
+  productionDate: string;
+  line: string;
+  shift: ShiftCode;
+}
+
+/** One product line on the sales order behind an issue request. */
+export interface IssueOrderLine {
+  lineNo: number;
+  productCode: string;
+  productName?: string;
+  qty: number;
+  unit: string;
+  bomId?: string;
+}
+
 /** One material on a warehouse issue request: what the BOM says and what the warehouse has issued. */
 export interface IssueRequestLine {
   lineNo: number;
@@ -674,6 +695,8 @@ export interface IssueRequestLine {
   category?: string;
   requiredQty: number;
   issuedQty: number;
+  /** How much of this material each product line on the order needs, so the warehouse can see where it comes from. */
+  contributions?: { productCode: string; productName?: string; qty: number }[];
 }
 
 /** A sales order turned into a warehouse issue request. Created from the app form or from the sales sheet. */
@@ -690,6 +713,10 @@ export interface IssueRequestRecord {
   source: 'app' | 'sheet';
   bomId?: string;
   status: IssueRequestStatus;
+  /** The product lines of the sales order. One request can cover several products. */
+  orderLines?: IssueOrderLine[];
+  /** Set by planning before the explosion: the run this request feeds. */
+  plan?: ProductionPlan;
   lines: IssueRequestLine[];
   demandLineId?: string;
   createdAt?: string;

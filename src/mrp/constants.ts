@@ -1,4 +1,4 @@
-import { MaterialAttributes, MaterialCategory, MrpSettings, PlanningCalendar } from './types';
+import { MaterialAttributes, MaterialCategory, MrpSettings, PlanningCalendar, ShiftCode } from './types';
 
 /** MRP collections. Prefixed so nothing in the existing app is touched, same Firestore database. */
 export const MRP_COLLECTIONS = {
@@ -143,6 +143,16 @@ export const defaultCalendar = (): PlanningCalendar => ({
   shutdowns: [],
 });
 
+/** Shifts a run can be planned on. Fixed, same three every day. */
+export const PRODUCTION_SHIFTS: { value: ShiftCode; ar: string; en: string }[] = [
+  { value: 'morning', ar: 'صباحي', en: 'Morning' },
+  { value: 'evening', ar: 'مسائي', en: 'Evening' },
+  { value: 'night', ar: 'ليلي', en: 'Night' },
+];
+
+/** The production lines planning starts with, until he edits the list in the settings. */
+export const DEFAULT_PRODUCTION_LINES = ['خط 1', 'خط 2', 'خط 3'];
+
 export const defaultSettings = (): MrpSettings => ({
   id: 'settings',
   horizonDays: 90,
@@ -151,6 +161,7 @@ export const defaultSettings = (): MrpSettings => ({
   lotSizing: 'moq',
   periodDays: 7,
   transferLeadTimeDays: 2,
+  productionLines: [...DEFAULT_PRODUCTION_LINES],
 });
 
 export const WEEK_DAYS = [

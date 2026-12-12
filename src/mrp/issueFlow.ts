@@ -5,12 +5,16 @@
  * (same engine endpoint), and the stock check that decides how much can be issued runs inside
  * the Firestore transaction in dataService.issueMaterial, against live stock.
  */
+import { DEFAULT_PRODUCTION_LINES, PRODUCTION_SHIFTS } from './constants';
 import {
   ExplosionResponse,
   InventoryRecord,
+  IssueOrderLine,
   IssueRequestLine,
   IssueRequestRecord,
   IssueRequestStatus,
+  ProductionPlan,
+  RequirementsResponse,
 } from './types';
 
 const round3 = (value: number) => Math.round((Number(value) || 0) * 1000) / 1000;
@@ -59,6 +63,78 @@ export const linesFromExplosion = (
   });
 
   return { lines, skipped };
+};
+
+/** Materials that are bought in: made-in-house and subcontract items are covered by their own components. */
+const isIssuedFromStore = (procurementType: string): boolean => {
+  const type = String(procurementType || '').trim();
+  return type !== 'Make' && type !== 'Subcontract';
+};
+
+/**
+ * Turns a server requirements result for a whole sales order into one combined material list:
+ * the required quantity of each material is the sum over every product line on the order.
+ */
+export const linesFromRequirements = (
+  response: RequirementsResponse,
+  unitFor: (code: string) => string,
+): { lines: IssueRequestLine[]; skipped: string[]; orderLines: IssueOrderLine[] } => {
+  const orderLines: IssueOrderLine[] = (response.lines || []).map((line, index) => ({
+    lineNo: index + 1,
+    productCode: line.itemCode,
+    productName: line.itemName,
+    qty: round3(line.qty),
+    unit: unitFor(line.itemCode),
+    bomId: line.bomId,
+  }));
+
+  const contributions = new Map<string, { productCode: string; productName?: string; qty: number }[]>();
+  (response.lines || []).forEach((line) => {
+    (line.totals || []).forEach((total) => {
+      const qty = round3(total.qty);
+      if (qty <= 0) return;
+      const list = contributions.get(total.itemCode) || [];
+      list.push({ productCode: line.itemCode, productName: line.itemName, qty });
+      contributions.set(total.itemCode, list);
+    });
+  });
+
+  const skipped: string[] = [];
+  const lines: IssueRequestLine[] = [];
+  (response.totals || []).forEach((total) => {
+    if (!isIssuedFromStore(total.procurementType)) {
+      skipped.push(total.itemCode);
+      return;
+    }
+    const requiredQty = round3(total.qty);
+    if (requiredQty <= 0) return;
+    lines.push({
+      lineNo: lines.length + 1,
+      materialCode: total.itemCode,
+      materialName: total.name || '',
+      unit: total.unit || '',
+      requiredQty,
+      issuedQty: 0,
+      contributions: contributions.get(total.itemCode),
+    });
+  });
+
+  return { lines, skipped, orderLines };
+};
+
+/** The product lines of a request, including requests saved before orders could hold more than one product. */
+export const orderLinesOf = (request: IssueRequestRecord): IssueOrderLine[] => {
+  if (request.orderLines && request.orderLines.length > 0) return request.orderLines;
+  return [
+    {
+      lineNo: 1,
+      productCode: request.productCode,
+      productName: request.productName,
+      qty: request.qty,
+      unit: request.unit,
+      bomId: request.bomId,
+    },
+  ];
 };
 
 export const outstandingOf = (line: IssueRequestLine): number =>
@@ -190,4 +266,24 @@ export const allocateIssue = (stock: AllocationInput[], wantedQty: number, outst
     stockAfter,
     warehouses: Array.from(new Set(warehouses)),
   };
+};
+
+/* ------------------------------ Planning ------------------------------ */
+
+/** The lines planning can pick from: his edited list, or the three it ships with. */
+export const productionLinesOf = (settings?: { productionLines?: string[] } | null): string[] => {
+  const list = (settings?.productionLines || []).map((line) => String(line || '').trim()).filter(Boolean);
+  return list.length > 0 ? list : DEFAULT_PRODUCTION_LINES;
+};
+
+export const shiftLabel = (shift?: string, isRtl = true): string => {
+  const found = PRODUCTION_SHIFTS.find((entry) => entry.value === shift);
+  if (!found) return '—';
+  return isRtl ? found.ar : found.en;
+};
+
+/** "2026-12-12 · خط 1 · صباحي": the run an order is planned for, shown on the order and at the warehouse. */
+export const planLabel = (plan?: ProductionPlan | null, isRtl = true): string => {
+  if (!plan || !plan.productionDate || !plan.line) return isRtl ? 'غير مخطّط' : 'Not planned';
+  return `${plan.productionDate} · ${plan.line} · ${shiftLabel(plan.shift, isRtl)}`;
 };

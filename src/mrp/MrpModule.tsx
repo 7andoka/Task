@@ -55,6 +55,7 @@ import {
 } from './dataService';
 import type { IssueResult } from './dataService';
 import { defaultApprovalRules } from './permissions';
+import { orderLinesOf, productionLinesOf } from './issueFlow';
 import MaterialMasterView from './screens/MaterialMasterView';
 import BomView from './screens/BomView';
 import DemandView from './screens/DemandView';
@@ -285,24 +286,29 @@ export default function MrpModule({ lang, user }: Props) {
   /** The simple daily path: one sales order becomes one warehouse issue request plus a demand line. */
   const createIssueRequest = async (record: IssueRequestRecord) => {
     await saveIssueRequest(record, user);
-    const demandLine: DemandLine = {
-      id: `so_${record.id}`,
-      type: 'SalesOrder',
-      segment: 'MTS',
-      itemCode: record.productCode,
-      itemName: record.productName,
-      qty: record.qty,
-      unit: record.unit,
-      requiredDate: record.requiredDate,
-      priority: 'Normal',
-      reference: record.salesOrderNo,
-      customer: record.customer,
-      status: 'open',
-      source: record.source === 'sheet' ? 'sales_sheet' : 'app_sales_order',
-      createdAt: record.createdAt,
-      createdBy: record.createdBy,
-    };
-    await saveDemandLine(demandLine, user);
+    // One demand line per product on the order, all pointing at the same sales order number.
+    const orderLines = orderLinesOf(record);
+    for (const line of orderLines) {
+      const demandLine: DemandLine = {
+        id: `so_${record.id}_${line.lineNo}`,
+        type: 'SalesOrder',
+        segment: 'MTS',
+        itemCode: line.productCode,
+        itemName: line.productName,
+        qty: line.qty,
+        unit: line.unit,
+        requiredDate: record.plan?.productionDate || record.requiredDate,
+        priority: 'Normal',
+        line: record.plan?.line,
+        reference: record.salesOrderNo,
+        customer: record.customer,
+        status: 'open',
+        source: record.source === 'sheet' ? 'sales_sheet' : 'app_sales_order',
+        createdAt: record.createdAt,
+        createdBy: record.createdBy,
+      };
+      await saveDemandLine(demandLine, user);
+    }
   };
 
   const issueFromStock = async (args: {
@@ -383,6 +389,7 @@ export default function MrpModule({ lang, user }: Props) {
           inventory={inventory}
           requests={issueRequests}
           canEdit={canEdit}
+          productionLines={productionLinesOf(settings)}
           onCreate={createIssueRequest}
           onOpenRequest={(requestId) => {
             setIssueFocus(requestId);

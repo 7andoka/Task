@@ -19,8 +19,9 @@ import {
 import { InventoryRecord, IssueRecord, IssueRequestRecord } from '../types';
 import { IssueResult } from '../dataService';
 import {
-  availableOf,
   formatQty,
+  orderLinesOf,
+  planLabel,
   outstandingOf,
   requestProgress,
   shortLinesOf,
@@ -93,6 +94,7 @@ export default function WarehouseIssueView({
   }, [ordered, selectedId]);
 
   const selected = ordered.find((request) => request.id === selectedId) || null;
+  const selectedOrderLines = selected ? orderLinesOf(selected) : [];
   const selectedIssues = selected ? records.filter((record) => record.requestId === selected.id) : [];
   const selectedShort = selected ? shortLinesOf(selected.lines || [], inventory) : [];
   const progress = selected ? requestProgress(selected.lines || []) : { total: 0, done: 0, percent: 0 };
@@ -203,10 +205,23 @@ export default function WarehouseIssueView({
                       <Badge tone={statusTone(request.status)}>{statusLabel(request.status, isRtl)}</Badge>
                     </div>
                     <div className="text-[11px] text-zinc-600 dark:text-zinc-300 mt-1">
-                      {request.productName || request.productCode} · {formatQty(request.qty)} {request.unit}
+                      {(() => {
+                        const lines = orderLinesOf(request);
+                        const first = lines[0];
+                        const label = lines.length > 1
+                          ? `${first?.productName || first?.productCode} + ${lines.length - 1} ${isRtl ? 'صنف' : 'more'}`
+                          : `${first?.productName || first?.productCode}`;
+                        return `${label} · ${formatQty(request.qty)} ${request.unit}`;
+                      })()}
                     </div>
                     <div className="text-[10px] text-zinc-500 mt-0.5">
                       {request.customer || '—'} · {request.requiredDate || '—'}
+                    </div>
+                    <div className="text-[10px] mt-0.5">
+                      <span className="text-zinc-500">{request.plan ? (isRtl ? 'مخطط: ' : 'Planned: ') : ''}</span>
+                      <span className={request.plan ? 'font-bold text-emerald-700 dark:text-emerald-300' : 'text-amber-600'}>
+                        {planLabel(request.plan, isRtl)}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2 mt-1.5">
                       <div className="h-1.5 flex-1 bg-zinc-200 dark:bg-zinc-700 rounded-full">
@@ -234,7 +249,9 @@ export default function WarehouseIssueView({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="text-sm font-black text-zinc-900 dark:text-white">
-                        {selected.productName || selected.productCode} · {formatQty(selected.qty)} {selected.unit}
+                        {selectedOrderLines.length > 1
+                          ? `${isRtl ? 'أمر بيع' : 'Sales order'} · ${selectedOrderLines.length} ${isRtl ? 'أصناف' : 'products'}`
+                          : `${selectedOrderLines[0]?.productName || selectedOrderLines[0]?.productCode} · ${formatQty(selectedOrderLines[0]?.qty || 0)} ${selectedOrderLines[0]?.unit || ''}`}
                       </div>
                       <div className="text-[11px] text-zinc-500 mt-0.5">
                         {isRtl ? 'طلب صرف' : 'Issue request'} <span className="font-mono">{selected.requestNo}</span>
@@ -246,6 +263,14 @@ export default function WarehouseIssueView({
                         ) : null}
                         {selected.customer ? ` · ${selected.customer}` : ''}
                         {selected.requiredDate ? ` · ${selected.requiredDate}` : ''}
+                        {selected.plan ? ` · ${isRtl ? 'مخطط' : 'planned'}: ${planLabel(selected.plan, isRtl)}` : ''}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 mt-1.5">
+                        {selectedOrderLines.map((line) => (
+                          <span key={line.lineNo} className="text-[10px] px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 font-bold text-zinc-700 dark:text-zinc-200">
+                            <span className="font-mono">{line.productCode}</span> · {formatQty(line.qty)} {line.unit}
+                          </span>
+                        ))}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -292,7 +317,15 @@ export default function WarehouseIssueView({
                           <tr key={line.lineNo} className={noStock ? 'bg-red-50/60 dark:bg-red-500/10' : short ? 'bg-amber-50/60 dark:bg-amber-500/10' : undefined}>
                             <Td>{line.lineNo}</Td>
                             <Td className="font-mono text-[11px]">{line.materialCode}</Td>
-                            <Td>{line.materialName}</Td>
+                            <Td>
+                              {line.materialName}
+                              {line.contributions && line.contributions.length > 1 && (
+                                <div className="text-[9px] text-zinc-500 mt-0.5">
+                                  {isRtl ? 'من: ' : 'From: '}
+                                  {line.contributions.map((part) => `${part.productCode} (${formatQty(part.qty)})`).join(' + ')}
+                                </div>
+                              )}
+                            </Td>
                             <Td>{line.unit}</Td>
                             <Td className="font-bold">{formatQty(line.requiredQty)}</Td>
                             <Td className={line.issuedQty > 0 ? 'text-emerald-700 font-bold' : ''}>{formatQty(line.issuedQty)}</Td>

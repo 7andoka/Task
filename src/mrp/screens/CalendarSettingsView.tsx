@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CalendarDays, Plus, Trash2, Calculator, Save } from 'lucide-react';
 import { Language } from '../../types';
 import { toast } from 'sonner';
-import { WEEK_DAYS } from '../constants';
+import { DEFAULT_PRODUCTION_LINES, WEEK_DAYS } from '../constants';
 import { MrpSettings, PlanningCalendar } from '../types';
 import { addWorkingDaysOnServer } from '../engineClient';
 import { Badge, Banner, Button, Card, Field, NumberInput, Select, SectionTitle, Table, Td, TextInput, Th } from '../ui';
@@ -27,6 +27,29 @@ export default function CalendarSettingsView({ lang, calendar, settings, canEdit
   const [calcDays, setCalcDays] = useState(10);
   const [calcResult, setCalcResult] = useState<string>('');
 
+  /** The editable production lines planning picks from, seeded with three when he never edited them. */
+  const planningLines =
+    draftSettings.productionLines && draftSettings.productionLines.length > 0
+      ? draftSettings.productionLines
+      : DEFAULT_PRODUCTION_LINES;
+
+  const setPlanningLines = (lines: string[]) => setDraftSettings({ ...draftSettings, productionLines: lines });
+
+  const addPlanningLine = () => {
+    if (!canEdit) return;
+    setPlanningLines([...planningLines, `${isRtl ? 'خط' : 'Line'} ${planningLines.length + 1}`]);
+  };
+
+  const renamePlanningLine = (index: number, value: string) => {
+    if (!canEdit) return;
+    setPlanningLines(planningLines.map((line, position) => (position === index ? value : line)));
+  };
+
+  const removePlanningLine = (index: number) => {
+    if (!canEdit || planningLines.length <= 1) return;
+    setPlanningLines(planningLines.filter((_, position) => position !== index));
+  };
+
   const toggleDay = (value: number) => {
     if (!canEdit) return;
     const workingDays = draft.workingDays.includes(value) ? draft.workingDays.filter((day) => day !== value) : [...draft.workingDays, value];
@@ -37,7 +60,10 @@ export default function CalendarSettingsView({ lang, calendar, settings, canEdit
     setSaving(true);
     try {
       await onSaveCalendar(draft);
-      await onSaveSettings(draftSettings);
+      await onSaveSettings({
+        ...draftSettings,
+        productionLines: planningLines.map((line) => line.trim()).filter(Boolean),
+      });
       toast.success(isRtl ? 'تم حفظ التقويم والإعدادات' : 'Calendar and settings saved');
     } catch (error: any) {
       toast.error(error?.message || 'Error');
@@ -220,6 +246,43 @@ export default function CalendarSettingsView({ lang, calendar, settings, canEdit
           <Field label={isRtl ? 'مخزون أمان افتراضي (أيام)' : 'Default safety stock (days)'}>
             <NumberInput value={draftSettings.defaultSafetyStockDays} onChange={(value) => setDraftSettings({ ...draftSettings, defaultSafetyStockDays: value })} disabled={!canEdit} />
           </Field>
+        </div>
+      </Card>
+
+      <Card className="p-4">
+        <SectionTitle
+          title={isRtl ? 'خطوط الإنتاج' : 'Production lines'}
+          subtitle={
+            isRtl
+              ? 'القائمة اللي بتظهر في خطوة التخطيط على أمر البيع. تعديلها هنا مش بيغيّر أمر اتعمل قبل كده.'
+              : 'The list the planning step on a sales order offers. Editing it here changes nothing on orders already planned.'
+          }
+        />
+        <div className="space-y-2 mt-3">
+          {planningLines.map((line, index) => (
+            <div key={`planning_line_${index}`} className="flex items-center gap-2">
+              <div className="w-56">
+                <TextInput value={line} onChange={(value) => renamePlanningLine(index, value)} disabled={!canEdit} placeholder={isRtl ? 'اسم الخط' : 'Line name'} />
+              </div>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => removePlanningLine(index)}
+                disabled={!canEdit || planningLines.length <= 1}
+                title={isRtl ? 'احذف الخط' : 'Remove the line'}
+              >
+                <Trash2 size={13} />
+              </Button>
+            </div>
+          ))}
+          <Button size="sm" variant="outline" onClick={addPlanningLine} disabled={!canEdit}>
+            <Plus size={13} /> {isRtl ? 'أضف خط' : 'Add line'}
+          </Button>
+          <p className="text-[10px] text-zinc-500">
+            {isRtl
+              ? 'الورديات ثابتة: صباحي / مسائي / ليلي. التعديل هنا بيحفظ مع زرار حفظ التقويم والإعدادات.'
+              : 'Shifts are fixed: morning, evening, night. Changes save with the calendar and settings save button.'}
+          </p>
         </div>
       </Card>
 
